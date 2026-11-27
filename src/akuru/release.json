@@ -1,16 +1,17 @@
 {
-  "version": "1.0.1",
-  "date": "2026-11-11",
+  "version": "1.1.0",
+  "date": "2026-11-27",
+  "notes": "- **Type anywhere** (Pro): type Sinhala straight into Word, CorelDRAW, a browser or any other program, without\n  copying and pasting. Switch it on with Ctrl+Alt+A, from the tray icon, with the keyboard button at the top of the\n  app, or in Settings; the tray icon turns orange while it is on. Singlish or Wijesekara, for Unicode fonts or for\n  FM fonts. Nothing else to install and no admin password. The guide has the steps under \"Type anywhere\".",
   "files": {
     "setup": {
-      "name": "Glaux-Akuru-Setup-1.0.1.exe",
-      "bytes": 114568576,
-      "sha256": "fae8d2b83e8d52cf5eda710ae0602dac97cfddf0a5e77b9c960a7effde693d21"
+      "name": "Glaux-Akuru-Setup-1.1.0.exe",
+      "bytes": 114888193,
+      "sha256": "db6032f2920f5322be8747d93309cabd6a79194c379a1cb96e3456f0b3289aaa"
     },
     "portable": {
-      "name": "Glaux-Akuru-Portable-1.0.1.exe",
-      "bytes": 103939050,
-      "sha256": "352b199c4056a08ec81ff35ec36a708d885042bdc4399f0ebcc21282740952ee"
+      "name": "Glaux-Akuru-Portable-1.1.0.exe",
+      "bytes": 104217095,
+      "sha256": "005075b9ecbea1c8a51b5194d7b8ba507cdeaba5a24a6ec9aba80a136f432d09"
     }
   }
 }
