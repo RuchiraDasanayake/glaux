@@ -35,6 +35,12 @@ export const FIXES: Fix[] = [
     after: { text: "මම ගෙදර යනවා", sinhala: true },
   },
   {
+    title: "Straight into Word, CorelDRAW and the rest",
+    body: "Type anywhere sends the same Singlish or Wijesekara typing into the program in front, for Unicode fonts or for FM fonts. Switch it on with Ctrl+Alt+A. Nothing else to install.",
+    before: { text: "Ctrl+Alt+A" },
+    after: { text: "මම ගෙදර යනවා", sinhala: true },
+  },
+  {
     title: "Whole Word files, or a folder of them",
     body: "Convert .docx files one at a time or a whole folder at once. Bold, sizes, tables, headers and pictures stay as they were, and the original file is never changed.",
     before: { text: "notice.docx" },
@@ -92,7 +98,12 @@ export const PLANS: Plan[] = [
     month: 490,
     year: 4900,
     pcs: "1 PC",
-    features: ["Whole Word files and folders", "Ctrl+Alt hotkeys in any program", "Quick type"],
+    features: [
+      "Sinhala typed straight into any program",
+      "Whole Word files and folders",
+      "Ctrl+Alt hotkeys in any program",
+      "Quick type",
+    ],
   },
   {
     name: "Shop",
@@ -112,7 +123,7 @@ export const QUESTIONS: Question[] = [
   {
     question: "Is it free?",
     answer:
-      "Typing, converting text and fixing Sinhala are free for good, on as many PCs as you like. Word files and the hotkeys are Pro. Every install gets 14 days of Pro to try first.",
+      "Typing in the app, converting text and fixing Sinhala are free for good, on as many PCs as you like. Typing in other programs, Word files and the hotkeys are Pro. Every install gets 14 days of Pro to try first.",
   },
   {
     question: "How do I pay?",

@@ -113,9 +113,10 @@ export default function AkuruApp() {
               සිංහල අකුරු, නිවැරදිව.
             </p>
             <p className="akuru-hero__lead">
-              Type in Singlish or Wijesekara, turn FM Abhaya text and Word files into Unicode and
-              back, and fix Sinhala that only looks right. Made for communication centres, bookshops
-              and print shops, and it works with no internet.
+              Type in Singlish or Wijesekara, in the app or straight into Word, CorelDRAW and any
+              other program. Turn FM Abhaya text and Word files into Unicode and back, and fix
+              Sinhala that only looks right. Made for communication centres, bookshops and print
+              shops, and it works with no internet.
             </p>
 
             <div className="akuru-download">
@@ -216,7 +217,7 @@ export default function AkuruApp() {
           <SectionHead
             id="pricing-title"
             eyebrow="Pricing"
-            title="Free for typing. Pro for Word files and hotkeys."
+            title="Free for typing. Pro for typing in other programs, Word files and hotkeys."
             lead={`Every install starts with ${TRIAL_DAYS} days of Pro. To keep it, pay monthly or yearly by bank transfer, eZ Cash or card, and send the receipt on WhatsApp from inside the app. We reply with a key. No account, and the app still never goes online.`}
           />
           <ul className="akuru-plans">
