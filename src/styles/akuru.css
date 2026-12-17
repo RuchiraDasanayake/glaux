@@ -1,8 +1,6 @@
 /* ================================================================
    GLAUX AKURU: the download page for the Windows app.
-   The site's fonts are subset to Latin, so Sinhala falls through to the
-   reader's own Sinhala font, which every current Windows, Android and
-   Apple system ships.
+   The site's fonts are subset to Latin, so use local Sinhala fonts.
    ================================================================ */
 
 :root {
@@ -12,6 +10,18 @@
 
 .akuru-si {
   font-family: var(--font-sinhala);
+  line-height: 1.8;
+}
+
+.akuru-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 28px;
+}
+#akuru-content .link-arrow {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* ---------------------------------------------------------------- hero */
@@ -57,7 +67,8 @@
 }
 .akuru-hero__si {
   margin-top: 16px;
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  max-width: 45ch;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
   color: var(--gleam);
 }
 .akuru-hero__lead {
@@ -133,6 +144,32 @@
 
 /* ---------------------------------------------------------------- fixes */
 
+.akuru-demo {
+  max-width: 60rem;
+  margin: clamp(32px, 5vh, 60px) auto 0;
+}
+.akuru-demo figcaption {
+  margin-bottom: 14px;
+  color: var(--gleam);
+}
+.akuru-demo p {
+  margin-top: 14px;
+  color: var(--text-secondary);
+}
+.akuru-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+}
+.akuru-demo video:focus-visible {
+  outline: 2px solid var(--gleam);
+  outline-offset: 4px;
+}
+
 .akuru-fixes {
   margin-top: clamp(32px, 5vh, 60px);
   border-top: 1px solid var(--hairline-strong);
@@ -188,6 +225,7 @@
 }
 .akuru-fix__after {
   display: inline-flex;
+  max-width: 100%;
   align-items: baseline;
   gap: 20px;
 }
@@ -195,7 +233,7 @@
   color: var(--gleam);
 }
 .akuru-sample {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 code.akuru-sample {
   font-family: var(--font-mono);
@@ -330,18 +368,19 @@ code.akuru-sample {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
-.akuru-portable {
+.akuru-info {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-width: 60ch;
 }
-.akuru-portable h3 {
+.akuru-info h3 {
   font-size: var(--fs-title);
 }
-.akuru-portable p {
+.akuru-info p {
   color: var(--text-secondary);
 }
-.akuru-portable .link-arrow {
+.akuru-info .link-arrow {
   margin-top: 10px;
 }
 
@@ -367,6 +406,7 @@ code.akuru-sample {
 
 .akuru-checksums {
   margin-top: 40px;
+  overflow-wrap: anywhere;
 }
 .akuru-checksums summary {
   cursor: pointer;

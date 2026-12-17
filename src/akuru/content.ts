@@ -15,42 +15,30 @@ export interface Fix {
 
 export const FIXES: Fix[] = [
   {
-    title: "FM text that breaks on every other PC",
-    body: "Text typed in FM Abhaya is stored as English letters, so in WhatsApp, on a phone or in a government web form it turns into this. Akuru converts it to Unicode, and back to FM for old Photoshop, Illustrator and CorelDRAW.",
+    title: "A notice turns into English letters when pasted",
+    body: "FM Abhaya uses Latin letters and symbols to draw Sinhala. Paste the text into Converter and choose FM to Unicode before you copy it into a message or form. Convert back for a template that uses FM Abhaya.",
     before: { text: "m%dfoaYSh iNdj" },
     after: { text: "ප්‍රාදේශීය සභාව", sinhala: true },
     broken: true,
   },
   {
-    title: "Converters that break ශ්‍රී",
-    body: "Online converters drop the joiner in ශ්‍රී and ප්‍ර, and put the kombuva on the wrong letter. Akuru keeps them right, and its Doctor finds text that only looks right and repairs it.",
+    title: "Letters that should join appear separately",
+    body: "A missing invisible character can split a letter combination. Paste the Unicode text into Doctor, review the suggested repairs and copy the corrected line.",
     before: { text: "ශ්රී ලංකා", sinhala: true },
     after: { text: "ශ්‍රී ලංකා", sinhala: true },
     broken: true,
   },
   {
-    title: "Typing the way you learned",
-    body: "Type in Singlish, or on the Wijesekara keyboard with the kombuva before or after the letter. Suggestions come from 23,000 common Sinhala words, and nothing has to be installed in Windows.",
+    title: "Start a new line in Sinhala",
+    body: "Choose Singlish in the editor and type the words as they sound. If you learned the Wijesekara layout, switch to it and type the kombuva before or after the letter.",
     before: { text: "mama gedhara yanavaa" },
     after: { text: "මම ගෙදර යනවා", sinhala: true },
   },
   {
-    title: "Straight into Word, CorelDRAW and the rest",
-    body: "Type anywhere sends the same Singlish or Wijesekara typing into the program in front, for Unicode fonts or for FM fonts. Switch it on with Ctrl+Alt+A. Nothing else to install.",
-    before: { text: "Ctrl+Alt+A" },
-    after: { text: "මම ගෙදර යනවා", sinhala: true },
-  },
-  {
-    title: "Whole Word files, or a folder of them",
-    body: "Convert .docx files one at a time or a whole folder at once. Bold, sizes, tables, headers and pictures stay as they were, and the original file is never changed.",
+    title: "Reuse an old Word document with Pro",
+    body: "In Word files, choose a .docx file or a folder to convert. Akuru creates a copy. Check the converted text, fonts and layout before you print.",
     before: { text: "notice.docx" },
     after: { text: "notice (Unicode).docx" },
-  },
-  {
-    title: "In any program",
-    body: "While Akuru sits in the tray, copy FM text anywhere, press Ctrl+Alt+U and paste Unicode. Ctrl+Alt+F goes the other way, and Ctrl+Alt+Space opens a small box for typing a few words.",
-    before: { text: "Ctrl+Alt+U" },
-    after: { text: "ප්‍රාදේශීය සභාව", sinhala: true },
   },
 ];
 
@@ -61,16 +49,16 @@ export interface Step {
 
 export const steps = (setupName: string): Step[] => [
   {
-    title: "Download and open it",
-    body: `${setupName} lands in your Downloads folder. Double-click it.`,
+    title: "Download the installer",
+    body: `Choose Download for Windows. Look for ${setupName} in your browser’s downloads.`,
   },
   {
-    title: "If Windows warns you",
-    body: "Windows may say “Windows protected your PC” because the app is new and not code-signed yet. Choose More info, then Run anyway.",
+    title: "Install for your Windows account",
+    body: "Open the setup file. If Windows shows a security warning, stop and ask your administrator or Glaux support for help.",
   },
   {
-    title: "Start typing",
-    body: "It installs for your Windows account in a few seconds, without an admin password, and puts Glaux Akuru on the Desktop and in the Start menu.",
+    title: "Try a line of text",
+    body: "Open Glaux Akuru from Start. Choose Sinhala or English, then select Singlish in the editor. Type “mama” and press Space. Press F1 for the guide.",
   },
 ];
 
@@ -84,9 +72,10 @@ export interface Plan {
 }
 
 export const TRIAL_DAYS = 14;
+export const WHATSAPP = "+94 72 439 6242";
 
 export const FREE_FEATURES = [
-  "Singlish and Wijesekara typing",
+  "Singlish and Wijesekara in the editor",
   "FM Abhaya text to Unicode and back",
   "The Doctor for broken Sinhala",
   "Typing charts and help",
@@ -99,10 +88,10 @@ export const PLANS: Plan[] = [
     year: 4900,
     pcs: "1 PC",
     features: [
-      "Sinhala typed straight into any program",
-      "Whole Word files and folders",
-      "Ctrl+Alt hotkeys in any program",
-      "Quick type",
+      "Everything in Free",
+      "Type anywhere in compatible Windows apps",
+      "Word (.docx) file and folder conversion",
+      "Clipboard hotkeys and Quick type",
     ],
   },
   {
@@ -121,38 +110,43 @@ export interface Question {
 
 export const QUESTIONS: Question[] = [
   {
-    question: "Is it free?",
+    question: "What happens after the trial or a paid key expires?",
     answer:
-      "Typing in the app, converting text and fixing Sinhala are free for good, on as many PCs as you like. Typing in other programs, Word files and the hotkeys are Pro. Every install gets 14 days of Pro to try first.",
+      "You can keep using the editor, Converter, Doctor and Guide. Type anywhere, Word files and the clipboard shortcuts need an active Pro or Shop key after the trial.",
   },
   {
-    question: "How do I pay?",
+    question: "How do I renew?",
     answer:
-      "In the app, open Glaux Akuru Pro and pay by bank transfer, eZ Cash or card. Then press Send on WhatsApp: it sends us your receipt and the PC code. We reply with a key, usually the same day. Paste it in and press Activate. There is no account to make.",
+      "Check the end date on the Pro page. Choose your plan and term, make a new bank transfer and send the receipt and PC code on WhatsApp. Say it’s a renewal. Paste the new key into the Pro page and choose Activate.",
   },
   {
-    question: "What if I change PCs?",
+    question: "What if I replace the PC or reinstall Windows?",
     answer:
-      "A key works on the PC it was made for. If you replace the PC or reinstall Windows, message us the new PC code from the Pro page and we'll send a new key for the rest of your time.",
+      "Keys are tied to PC codes. If your code changes, contact support with the new code from the Pro page and your previous purchase details. Ask about a replacement key before paying again.",
   },
   {
-    question: "Does it need the internet?",
+    question: "Does my text go online?",
     answer:
-      "Only to download it. After that it works with no connection, and nothing you type leaves the PC. There are no accounts and no tracking.",
+      "Typing, text repair, document conversion and key checks work offline on your PC. Akuru doesn’t upload your documents for processing. By default it checks for updates automatically. The installed app downloads new versions in the background; the portable app shows a link. Turn off automatic checks in Settings → Updates. Sending a support or payment message is a separate online step.",
+  },
+  {
+    question: "Can I type directly into another app?",
+    answer:
+      "Try Type anywhere during the trial with the programs and fonts you use. Ctrl+Alt+A toggles it by default. It can’t type into apps running as administrator. Turn it off before entering passwords. If direct typing doesn’t work, try copying from the editor.",
   },
   {
     question: "Does it come with FM Abhaya?",
     answer:
-      "No. FM fonts belong to their makers, so Akuru doesn't include or download them. It knows which key each letter sits on, so converted text shows correctly wherever FM Abhaya is already installed.",
+      "No. You can convert FM text to Unicode without installing FM Abhaya. To display FM output as Sinhala, use your own licensed copy of the matching font.",
   },
   {
-    question: "Which computers does it run on?",
+    question: "Can I convert an old .doc file or a scan?",
     answer:
-      "Windows 10 and 11, 64-bit. It doesn't run on Windows 7 or 8, a Mac or a phone, but the Unicode text it makes works on all of them.",
+      "Akuru converts editable text in .docx documents. Save an old .doc as .docx first. A scanned page is an image, so you’ll need to extract the text separately.",
   },
   {
     question: "How do I remove it?",
     answer:
-      "Open Settings, then Apps, find Glaux Akuru and choose Uninstall. Your saved work stays in %APPDATA%\\Glaux Akuru until you delete that folder.",
+      "Open Windows Settings → Apps, find Glaux Akuru and choose Uninstall. Back up your editor text and settings before deleting any remaining app data in %APPDATA%\\Glaux Akuru.",
   },
 ];

@@ -372,16 +372,21 @@ no web version of it.
 
 The installers are about 100 MB, and Cloudflare Pages refuses files over 25 MiB, so
 they live in the R2 bucket `glaux-downloads` under `akuru/`, served from the bucket's
-custom domain `downloads.useglaux.com`. The page reads the version, file names, sizes
-and SHA-256 sums from `src/akuru/release.json`, which the app's `pnpm release` writes.
-
-To publish a version: in the app repo run `pnpm dist:win` and `pnpm release`, run the
-two `wrangler r2 object put` commands it prints, copy its `dist/release.json` over
-`src/akuru/release.json` here, and deploy. Upload first: the page links to the new
-files as soon as it is live. Old versions can stay in the bucket.
+custom domain `downloads.useglaux.com`. The page starts with `src/akuru/release.json`
+and refreshes the version, file names, sizes and SHA-256 sums from the download
+host's `akuru/release.json`. Keep the bundled fallback in sync with published
+installers. Check the plan prices, payment options and support contacts against
+the desktop app's `config/sales.json`, including the offers in `akuru/index.html`.
 
 `public/akuru/editor.webp` is a real screenshot of the app's editor (dark theme,
 1600 px wide). Retake it when the editor changes visibly.
+
+For the optional Sinhala demo, put a landscape 16:9 MP4 with readable Sinhala
+captions burned into the picture in `public/akuru/demo.mp4` (under 25 MiB for
+Pages). Make the steps understandable without sound and keep the written
+examples alongside the video equivalent. Restart Vite or rebuild after adding
+or removing it. Without the file the page makes no video request. A playback
+error also hides the player, leaving the text examples available.
 
 ## Legal
 

@@ -275,15 +275,15 @@ const akuruSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" heigh
         font-size="44" letter-spacing="1">Glaux Akuru</text>
   <text x="254" y="206" fill="#7a8faf"
         font-family="'Spline Sans Mono', Consolas, monospace"
-        font-size="18" letter-spacing="3.6">FREE WINDOWS APP</text>
+        font-size="18" letter-spacing="3.6">FOR WINDOWS</text>
 
   <text x="92" y="388" fill="#f4f8ff"
         font-family="Marcellus, Georgia, 'Times New Roman', serif"
-        font-size="96">Sinhala, typed right.</text>
+        font-size="82">Fix broken Sinhala text.</text>
 
   <text x="96" y="458" fill="#8da0bc"
         font-family="'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="27">Singlish and Wijesekara typing, FM Abhaya to Unicode, whole Word files.</text>
+        font-size="26">Free typing and FM conversion. Pro adds Word file conversion.</text>
 
   <line x1="96" y1="520" x2="1104" y2="520" stroke="#8da0bc" stroke-opacity="0.28"/>
   <text x="96" y="566" fill="#e9b45c"

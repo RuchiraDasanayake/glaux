@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 /**
@@ -55,6 +56,10 @@ function preloadFonts(fonts: readonly RegExp[]): Plugin {
 }
 
 export default defineConfig({
+  define: {
+    // Don't request a missing video (static hosts may serve HTML for a missing path).
+    "import.meta.env.AKURU_DEMO": existsSync(resolve(import.meta.dirname, "public/akuru/demo.mp4")),
+  },
   plugins: [
     react(),
     // Marcellus only: it sets the wordmark and every heading, where a late

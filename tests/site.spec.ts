@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
 
@@ -89,7 +89,7 @@ test("the Glaux Akuru page offers the current installers", async ({ page }) => {
 
   await page.goto("/akuru/");
   await expect(page).toHaveTitle(/^Glaux Akuru \|/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sinhala, typed right.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fix broken Sinhala text.");
   await expect(page.locator(".btn")).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Download for Windows" })).toHaveAttribute(
     "href",
@@ -106,6 +106,20 @@ test("the Glaux Akuru page offers the current installers", async ({ page }) => {
   for (const price of ["LKR 0", "LKR 490", "LKR 4,900", "LKR 1,490", "LKR 14,900"]) {
     await expect(pricing).toContainText(price);
   }
+  await expect(pricing).toContainText("14 days");
+  await expect(pricing).toContainText("Bank transfer only");
+  await expect(pricing).toContainText("manually attach your receipt");
+  await expect(page.locator("#questions")).toContainText("Settings → Updates");
+  await expect(page.locator("main")).not.toContainText(/eZ Cash|by card|Run anyway/i);
+  const support = page.locator("#support");
+  await expect(support.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
+    "href",
+    "https://wa.me/94724396242",
+  );
+  await expect(support.getByRole("link", { name: "support@useglaux.com" })).toHaveAttribute(
+    "href",
+    "mailto:support@useglaux.com",
+  );
 
   await page.getByText("Check the files (SHA-256)").click();
   await expect(page.getByText(release.files.setup.sha256.toUpperCase())).toBeVisible();
@@ -114,6 +128,25 @@ test("the Glaux Akuru page offers the current installers", async ({ page }) => {
     expect((await page.request.get(asset)).ok(), asset).toBeTruthy();
   }
   expect(errors).toEqual([]);
+});
+
+test("the optional Sinhala demo loads with controls and without autoplay", async ({ page }) => {
+  await page.goto("/akuru/");
+  const player = page.locator("video");
+  if (!existsSync("public/akuru/demo.mp4")) {
+    await expect(player).toHaveCount(0);
+    return;
+  }
+  const supported = await page.evaluate(() =>
+    document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"'),
+  );
+  test.skip(!supported, "This browser does not support H.264");
+  await expect(player).toHaveAttribute("src", "/akuru/demo.mp4");
+  await expect(player).toHaveJSProperty("controls", true);
+  await expect(player).toHaveJSProperty("autoplay", false);
+  await expect(player).toHaveJSProperty("videoWidth", 1920);
+  await expect(player).toHaveJSProperty("videoHeight", 1080);
+  await expect(player).toHaveJSProperty("duration", 60);
 });
 
 test("a newer release on the download host replaces the one the site was built with", async ({

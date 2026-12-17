@@ -1,7 +1,8 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import Footer from "../components/Footer";
 import SiteHeader from "../components/SiteHeader";
 import type { HeaderAction, HeaderLink } from "../components/SiteHeader";
+import { CONTACT_EMAIL } from "../lib/brand";
 import { useSmoothAnchors } from "../lib/scrollTo";
 import {
   FIXES,
@@ -9,6 +10,7 @@ import {
   PLANS,
   QUESTIONS,
   TRIAL_DAYS,
+  WHATSAPP,
   steps,
   type Specimen,
 } from "./content";
@@ -21,9 +23,11 @@ const LINKS: readonly HeaderLink[] = [
   { href: "#fixes", label: "What it fixes" },
   { href: "#pricing", label: "Pricing" },
   { href: "#install", label: "Install" },
-  { href: "#questions", label: "Questions" },
+  { href: "#questions", label: "FAQ" },
+  { href: "#support", label: "Support" },
 ];
 const ACTION: HeaderAction = { href: "/#products", label: "All products" };
+const whatsappUrl = `https://wa.me/${WHATSAPP.replace(/\D/g, "")}`;
 
 function DownloadIcon() {
   return (
@@ -54,6 +58,35 @@ function Sample({ specimen, wrong }: { specimen: Specimen; wrong?: boolean }) {
     </span>
   ) : (
     <code className={className}>{specimen.text}</code>
+  );
+}
+
+function SinhalaDemo() {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+
+  return (
+    <figure className="akuru-demo akuru-si" lang="si">
+      <figcaption id="demo-title">Glaux Akuru භාවිත කරන හැටි සිංහලෙන් බලන්න</figcaption>
+      <video
+        aria-labelledby="demo-title"
+        aria-describedby="demo-steps"
+        src="/akuru/demo.mp4"
+        controls
+        playsInline
+        muted
+        preload="metadata"
+        width={1280}
+        height={720}
+        onError={() => setFailed(true)}
+      >
+        වීඩියෝව වෙනුවට පහත උදාහරණ කියවන්න.
+      </video>
+      <p id="demo-steps">
+        Converter වෙත FM අකුරු පිටපත් කර Unicode වලට හරවන්න. අකුරු නිවැරදිව බැඳී නැත්නම් Doctor
+        පෙන්වන වෙනස්කම් පරීක්ෂා කරන්න. අලුතින් ටයිප් කිරීමට Singlish හෝ විජේසේකර තෝරන්න.
+      </p>
+    </figure>
   );
 }
 
@@ -107,16 +140,15 @@ export default function AkuruApp() {
               </span>
             </p>
             <h1 id="akuru-title" className="akuru-hero__title">
-              Sinhala, typed right.
+              Fix broken Sinhala text.
             </h1>
             <p className="akuru-hero__si akuru-si" lang="si">
-              සිංහල අකුරු, නිවැරදිව.
+              සිංහල වෙනුවට ඉංග්‍රීසි අකුරු පේනවාද? නැවත ටයිප් නොකර FM අකුරු Unicode වලට හරවන්න.
             </p>
             <p className="akuru-hero__lead">
-              Type in Singlish or Wijesekara, in the app or straight into Word, CorelDRAW and any
-              other program. Turn FM Abhaya text and Word files into Unicode and back, and fix
-              Sinhala that only looks right. Made for communication centres, bookshops and print
-              shops, and it works with no internet.
+              If a customer’s notice turns into Latin letters when you paste it, convert FM Abhaya
+              to Unicode instead of retyping it. Text conversion and Singlish or Wijesekara typing
+              work offline for free in Akuru.
             </p>
 
             <div className="akuru-download">
@@ -125,17 +157,14 @@ export default function AkuruApp() {
                 Download for Windows
               </a>
               <p className="akuru-download__spec">
-                {[
-                  `Version ${release.version}`,
-                  fileSize(setup),
-                  "Windows 10 and 11",
-                  "No admin password",
-                ].map((item, index) => (
-                  <Fragment key={item}>
-                    {index > 0 && " · "}
-                    <span>{item}</span>
-                  </Fragment>
-                ))}
+                {[`Version ${release.version}`, fileSize(setup), "Windows 10 or 11 · 64-bit"].map(
+                  (item, index) => (
+                    <Fragment key={item}>
+                      {index > 0 && " · "}
+                      <span>{item}</span>
+                    </Fragment>
+                  ),
+                )}
               </p>
               {!onWindows && (
                 <p className="akuru-download__note">
@@ -143,9 +172,14 @@ export default function AkuruApp() {
                   install it.
                 </p>
               )}
-              <a className="link-arrow" href={downloadUrl(portable)}>
-                Portable version, nothing to install
-              </a>
+              <div className="akuru-links">
+                <a className="link-arrow" href="#install">
+                  How to install
+                </a>
+                <a className="link-arrow" href={downloadUrl(portable)}>
+                  Portable version
+                </a>
+              </div>
             </div>
           </div>
 
@@ -177,7 +211,10 @@ export default function AkuruApp() {
               />
             </div>
             <figcaption>
-              Typed as “heta udhei 8 ta kadei arinavaa”. The suggestions finish the word.
+              heta udhei 8 ta kadei arinavaa →{" "}
+              <span className="akuru-si" lang="si">
+                හෙට උදේ 8 ට කඩේ අරිනවා
+              </span>
             </figcaption>
           </figure>
         </section>
@@ -186,9 +223,10 @@ export default function AkuruApp() {
           <SectionHead
             id="fixes-title"
             eyebrow="What it fixes"
-            title="Sinhala work that shops still redo by hand."
-            lead="A notice retyped from scratch, a CV that turns into boxes on the customer's phone, a web form that won't take FM text. Akuru handles each one on the PC, without uploading anything."
+            title="From a pasted line to a whole notice."
+            lead="Try these examples on your PC. The editor, Converter and Doctor work locally. You don’t need to upload a customer’s text or files."
           />
+          {import.meta.env.AKURU_DEMO && <SinhalaDemo />}
           <ol className="akuru-fixes">
             {FIXES.map((fix, index) => (
               <li className="akuru-fix" key={fix.title}>
@@ -217,16 +255,16 @@ export default function AkuruApp() {
           <SectionHead
             id="pricing-title"
             eyebrow="Pricing"
-            title="Free for typing. Pro for typing in other programs, Word files and hotkeys."
-            lead={`Every install starts with ${TRIAL_DAYS} days of Pro. To keep it, pay monthly or yearly by bank transfer, eZ Cash or card, and send the receipt on WhatsApp from inside the app. We reply with a key. No account, and the app still never goes online.`}
+            title="Free for typing and text conversion."
+            lead={`Try Pro for ${TRIAL_DAYS} days when you first use Akuru on your PC. No payment is needed to start. When the trial ends, keep using Free or buy a monthly or yearly key.`}
           />
           <ul className="akuru-plans">
             <li className="akuru-plan">
               <h3>
-                Free <span className="akuru-plan__pcs">Any number of PCs</span>
+                Free <span className="akuru-plan__pcs">No key needed</span>
               </h3>
               <p className="akuru-plan__price">LKR 0</p>
-              <p className="akuru-plan__note">For good</p>
+              <p className="akuru-plan__note">Also available after the trial</p>
               <ul>
                 {FREE_FEATURES.map((feature) => (
                   <li key={feature}>{feature}</li>
@@ -242,7 +280,7 @@ export default function AkuruApp() {
                   {lkr(plan.month)}
                   <small> a month</small>
                 </p>
-                <p className="akuru-plan__note">or {lkr(plan.year)} a year, two months free</p>
+                <p className="akuru-plan__note">or {lkr(plan.year)} a year</p>
                 <ul>
                   {plan.features.map((feature) => (
                     <li key={feature}>{feature}</li>
@@ -251,14 +289,40 @@ export default function AkuruApp() {
               </li>
             ))}
           </ul>
+          <div className="akuru-extras">
+            <div className="akuru-info">
+              <h3>Buying Pro or Shop</h3>
+              <p>
+                Bank transfer only. Open Glaux Akuru Pro, choose a plan and term, and use the bank
+                details shown there. Select Send on WhatsApp to open a draft. Check the PC code,
+                manually attach your receipt and send the message. For Shop, include each PC’s code.
+              </p>
+              <p>When you receive a key, paste it into the Pro page and choose Activate.</p>
+              <a className="link-arrow" href={whatsappUrl}>
+                WhatsApp {WHATSAPP}
+              </a>
+            </div>
+            <div className="akuru-info akuru-si" lang="si">
+              <h3>Pro හෝ Shop මිලදී ගන්නේ කොහොමද?</h3>
+              <p>
+                දින {TRIAL_DAYS}ක් නොමිලේ Pro අත්හදා බලන්න. ඉන් පසුවත් සිංහල ටයිප් කරන්නත් FM අකුරු
+                Unicode වලට හරවන්නත් නොමිලේ පුළුවන්.
+              </p>
+              <p>
+                ගෙවීම් බැංකු හුවමාරුවෙන් පමණයි. Pro පිටුවේ පෙන්වන ගිණුමට මුදල් යවන්න. WhatsApp
+                පණිවිඩයේ PC කේතය පරීක්ෂා කර රිසිට්පතේ ඡායාරූපයක් ඔබම අමුණා යවන්න. ලැබෙන යතුර Pro
+                පිටුවට ඇතුළත් කර Activate ඔබන්න.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section className="section shell" id="install" aria-labelledby="install-title">
           <SectionHead
             id="install-title"
             eyebrow="Install"
-            title="Installed in a minute, without an admin password."
-            lead="One file and no setup questions. It installs for the Windows account you're signed in to."
+            title="Install Akuru on a Windows PC."
+            lead="Use the installer for a Start menu shortcut or choose the portable version to run without installing."
           />
           <ol className="akuru-steps">
             {steps(setup.name).map((step, index) => (
@@ -273,9 +337,18 @@ export default function AkuruApp() {
           </ol>
 
           <div className="akuru-extras">
-            <div className="akuru-portable">
-              <h3>A shop PC you can't install on, or a USB stick?</h3>
-              <p>The portable version runs from any folder and leaves nothing installed.</p>
+            <div className="akuru-info">
+              <h3 className="akuru-si" lang="si">
+                ස්ථාපනය කරන හැටි
+              </h3>
+              <p className="akuru-si" lang="si">
+                Windows පරිගණකයෙන් Download for Windows ඔබන්න. ලැබෙන Setup ගොනුව විවෘත කරන්න. ආරක්ෂක
+                අනතුරු ඇඟවීමක් පෙන්වුවහොත් නවතා සහාය ලබාගන්න. ස්ථාපනය කළ පසු Start මෙනුවෙන් Glaux
+                Akuru විවෘත කර සිංහල තෝරන්න.
+              </p>
+              <a className="link-arrow" href={downloadUrl(setup)}>
+                Download installer · {fileSize(setup)}
+              </a>
               <a className="link-arrow" href={downloadUrl(portable)}>
                 Download portable · {fileSize(portable)}
               </a>
@@ -286,12 +359,17 @@ export default function AkuruApp() {
                 <dd>10 or 11, 64-bit</dd>
               </div>
               <div>
-                <dt>Space</dt>
-                <dd>350 MB free</dd>
+                <dt>Language</dt>
+                <dd>
+                  English or{" "}
+                  <span className="akuru-si" lang="si">
+                    සිංහල
+                  </span>
+                </dd>
               </div>
               <div>
-                <dt>Internet</dt>
-                <dd>Only to download</dd>
+                <dt>Updates</dt>
+                <dd>Automatic by default. Change in Settings → Updates.</dd>
               </div>
               <div>
                 <dt>Version</dt>
@@ -305,8 +383,9 @@ export default function AkuruApp() {
           <details className="akuru-checksums">
             <summary>Check the files (SHA-256)</summary>
             <p>
-              In PowerShell, run <code>Get-FileHash .\{setup.name}</code> in your Downloads folder
-              and compare it with the line below.
+              In PowerShell, run <code>Get-FileHash .\{setup.name}</code> in the download folder.
+              For the portable app, substitute its file name. If the hash differs from the one
+              below, don’t open the file. <a href="#support">Contact support</a>.
             </p>
             <dl>
               {[setup, portable].map((file) => (
@@ -322,7 +401,7 @@ export default function AkuruApp() {
         </section>
 
         <section className="section shell" id="questions" aria-labelledby="faq-title">
-          <SectionHead id="faq-title" eyebrow="Questions" title="Before you install." />
+          <SectionHead id="faq-title" eyebrow="FAQ" title="Common questions." />
           <dl className="akuru-faq">
             {QUESTIONS.map((item) => (
               <div className="akuru-faq__item" key={item.question}>
@@ -331,6 +410,29 @@ export default function AkuruApp() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="section shell" id="support" aria-labelledby="support-title">
+          <SectionHead
+            id="support-title"
+            eyebrow="Support"
+            title="Need help with Akuru?"
+            lead="Press F1 for the guide in Sinhala or English. For help with an error, send your Akuru version, Windows version and what happened. Leave out customer documents and private text."
+          />
+          <div className="akuru-extras">
+            <p className="akuru-si" lang="si">
+              සිංහලෙන් උපදෙස් බලන්න F1 ඔබන්න. උදව් අවශ්‍ය නම් ගැටලුව WhatsApp හෝ ඊමේල් මගින්
+              දන්වන්න. ගනුදෙනුකරුවන්ගේ පෞද්ගලික තොරතුරු එවන්න එපා.
+            </p>
+            <div className="akuru-links">
+              <a className="link-arrow link-arrow--lead" href={whatsappUrl}>
+                WhatsApp {WHATSAPP}
+              </a>
+              <a className="link-arrow" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </div>
         </section>
       </main>
 
