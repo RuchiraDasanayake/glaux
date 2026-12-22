@@ -103,9 +103,6 @@ test("the Glaux Akuru page offers the current installers", async ({ page }) => {
   await expect(page.getByText("This download is for Windows PCs")).toHaveCount(0);
 
   const pricing = page.getByRole("region", { name: /^Free for typing/ });
-  for (const price of ["LKR 0", "LKR 490", "LKR 4,900", "LKR 1,490", "LKR 14,900"]) {
-    await expect(pricing).toContainText(price);
-  }
   await expect(pricing).toContainText("14 days");
   await expect(pricing).toContainText("Bank transfer only");
   await expect(pricing).toContainText("manually attach your receipt");
@@ -128,6 +125,34 @@ test("the Glaux Akuru page offers the current installers", async ({ page }) => {
     expect((await page.request.get(asset)).ok(), asset).toBeTruthy();
   }
   expect(errors).toEqual([]);
+});
+
+test("Akuru lists the approved prices on each plan and in search metadata", async ({ page }) => {
+  await page.goto("/akuru/");
+  const plans = page.locator("#pricing .akuru-plan");
+  await expect(plans.locator("h3")).toHaveText([/^Free/, /^Pro/, /^Shop/]);
+  await expect(plans.locator(".akuru-plan__price")).toHaveText([
+    "LKR 0",
+    "LKR 250 a month",
+    "LKR 600 a month",
+  ]);
+  await expect(plans.locator(".akuru-plan__note")).toHaveText([
+    "Also available after the trial",
+    "or LKR 2,500 a year",
+    "or LKR 6,000 a year",
+  ]);
+  await expect(plans.last()).toContainText("20% less than three separate Pro licences");
+  const metadata = await page.locator('script[type="application/ld+json"]').textContent();
+  const schema: unknown = JSON.parse(metadata ?? "null");
+  expect(schema).toMatchObject({
+    offers: [
+      { name: "Free", priceCurrency: "LKR", price: "0" },
+      { name: "Pro, 1 PC, monthly", priceCurrency: "LKR", price: "250" },
+      { name: "Pro, 1 PC, yearly", priceCurrency: "LKR", price: "2500" },
+      { name: "Shop, up to 3 PCs, monthly", priceCurrency: "LKR", price: "600" },
+      { name: "Shop, up to 3 PCs, yearly", priceCurrency: "LKR", price: "6000" },
+    ],
+  });
 });
 
 test("the optional Sinhala demo loads with controls and without autoplay", async ({ page }) => {

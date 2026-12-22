@@ -84,8 +84,8 @@ export const FREE_FEATURES = [
 export const PLANS: Plan[] = [
   {
     name: "Pro",
-    month: 490,
-    year: 4900,
+    month: 250,
+    year: 2500,
     pcs: "1 PC",
     features: [
       "Everything in Free",
@@ -96,10 +96,14 @@ export const PLANS: Plan[] = [
   },
   {
     name: "Shop",
-    month: 1490,
-    year: 14900,
+    month: 600,
+    year: 6000,
     pcs: "Up to 3 PCs",
-    features: ["Everything in Pro, on up to 3 PCs", "For communication centres and print shops"],
+    features: [
+      "Everything in Pro, on up to 3 PCs",
+      "One renewal for all covered PCs",
+      "20% less than three separate Pro licences",
+    ],
   },
 ];
 
@@ -109,6 +113,11 @@ export interface Question {
 }
 
 export const QUESTIONS: Question[] = [
+  {
+    question: "Which plan should I buy for two or three PCs?",
+    answer:
+      "If you need Pro on two PCs, two separate Pro licences cost less. For three PCs, Shop costs 20% less than three Pro licences and has one renewal date. PCs that only need Free don’t need a key.",
+  },
   {
     question: "What happens after the trial or a paid key expires?",
     answer:

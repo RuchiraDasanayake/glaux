@@ -293,6 +293,10 @@ export default function AkuruApp() {
             <div className="akuru-info">
               <h3>Buying Pro or Shop</h3>
               <p>
+                These prices apply to new purchases and renewals. If your app shows a different
+                amount, update Akuru before paying. Your current key keeps its expiry date.
+              </p>
+              <p>
                 Bank transfer only. Open Glaux Akuru Pro, choose a plan and term, and use the bank
                 details shown there. Select Send on WhatsApp to open a draft. Check the PC code,
                 manually attach your receipt and send the message. For Shop, include each PC’s code.
@@ -307,6 +311,11 @@ export default function AkuruApp() {
               <p>
                 දින {TRIAL_DAYS}ක් නොමිලේ Pro අත්හදා බලන්න. ඉන් පසුවත් සිංහල ටයිප් කරන්නත් FM අකුරු
                 Unicode වලට හරවන්නත් නොමිලේ පුළුවන්.
+              </p>
+              <p>
+                මේ මිල ගණන් අලුතින් මිලදී ගැනීමටත් බලපත්‍ර අලුත් කිරීමටත් අදාළයි. වෙනත් මුදලක්
+                පෙන්වනවා නම් ගෙවීමට පෙර Akuru යාවත්කාලීන කරන්න. දැනට ඇති බලපත්‍රයේ අවසන් දිනය වෙනස්
+                වෙන්නේ නැහැ.
               </p>
               <p>
                 ගෙවීම් බැංකු හුවමාරුවෙන් පමණයි. Pro පිටුවේ පෙන්වන ගිණුමට මුදල් යවන්න. WhatsApp
