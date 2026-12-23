@@ -1,12 +1,8 @@
-import { HERO, LEDGER_URL, PRINCIPLES, TAGLINE, WORDMARK } from "../lib/brand";
+import { AKURU_PATH, HERO, LEDGER_URL, PRINCIPLES, TAGLINE, WORDMARK } from "../lib/brand";
 import ArrowUpRight from "./ArrowUpRight";
 import HeroMark from "./HeroMark";
 
 /**
- * One composition: the logo, set large and alive, and beside it the same
- * three lines the logo lockups carry, in the same order. Wordmark, the
- * tagline under its diamond, then the mission line as the headline.
- *
  * The art column is decorative here because the heading already says the
  * name; the header's logo is the one that is announced.
  */
@@ -39,7 +35,7 @@ export default function Hero() {
               {HERO.primaryCta}
               <ArrowUpRight size={15} />
             </a>
-            <a className="link-arrow" href="#what">
+            <a className="link-arrow" href={AKURU_PATH}>
               {HERO.secondaryCta}
             </a>
           </div>
@@ -47,12 +43,10 @@ export default function Hero() {
       </div>
 
       <div className="hero__foot shell">
-        <a className="hero__scroll" href="#what">
+        <a className="hero__scroll" href="#products">
           <span>Scroll</span>
           <span className="hero__scroll-line" aria-hidden="true" />
         </a>
-        {/* The four words under the logo, which are also the four principles
-            further down the page. */}
         <ul className="hero__pillars" aria-label="Glaux principles">
           {PRINCIPLES.map((principle) => (
             <li key={principle.index}>{principle.title}</li>

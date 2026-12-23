@@ -4,9 +4,8 @@
  *
  * The logo files are the source of truth and are read, never redrawn: every
  * icon and card below is that artwork recomposed for a different frame. Its
- * lettering is outlined to paths, so the brand renders identically on any
- * machine with no font installed. Only the Glaux Akuru card still sets live
- * text, in generic stacks that resolve wherever it is built.
+ * wordmark is outlined to paths. The cards set their own copy using generic
+ * fallback fonts so they can be rendered on the build host.
  *
  * The output is committed, so it only has to render correctly once.
  */
@@ -165,7 +164,7 @@ const lettering = [...horizontalSvg.slice(copyStart).matchAll(/<path d="([^"]+)"
 if (lettering.length !== 3) {
   fail(`expected the lockup to carry 3 lines of lettering, found ${lettering.length}`);
 }
-const [wordmark, mission] = lettering;
+const [wordmark] = lettering;
 
 /* ----------------------------------------------------------------------
    Favicon. At tab size the ring is thinner than a pixel, so the tab icon is
@@ -200,18 +199,16 @@ const appleSvg = replaceExactly(
 /* ----------------------------------------------------------------------
    Social card: the horizontal lockup on the page's own sky.
 
-   The lockup's third line lists every product name, shipped or not. A share
-   card is read as a statement of what exists, so the card carries the
-   emblem, the wordmark and the mission line, and leaves the product list
-   out. The two remaining lines are re-centred on the divider's diamond so
-   the lockup stays balanced without it.
+   Keep the original emblem and wordmark, but replace both outlined lines
+   below it with the homepage headline and the two available products.
    ---------------------------------------------------------------------- */
 
 const LOCKUP_SCALE = WIDTH / 1600;
 const DIVIDER_DIAMOND_Y = 320;
-const copyTop = wordmark.box.y;
-const copyBottom = mission.box.y + mission.box.height;
-const copyShift = DIVIDER_DIAMOND_Y - (copyTop + copyBottom) / 2;
+const copyCenter = wordmark.box.x + wordmark.box.width / 2;
+const headlineY = wordmark.box.y + wordmark.box.height + 86;
+const productsY = headlineY + 64;
+const copyShift = DIVIDER_DIAMOND_Y - (wordmark.box.y + productsY) / 2;
 
 const socialSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   ${defs}
@@ -225,7 +222,12 @@ const socialSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" heig
     ${lockupArt}
     <g transform="translate(0 ${copyShift.toFixed(2)})">
       <path d="${wordmark.d}" ${wordmark.paint}/>
-      <path d="${mission.d}" ${mission.paint}/>
+      <text x="${copyCenter}" y="${headlineY}" text-anchor="middle"
+            font-family="'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif"
+            font-size="42" fill="#DCE6F4">Software for everyday work.</text>
+      <text x="${copyCenter}" y="${productsY}" text-anchor="middle"
+            font-family="'Spline Sans Mono', Consolas, monospace"
+            font-size="24" letter-spacing="6" fill="#E9B45C">LEDGER · AKURU</text>
     </g>
   </g>
 </svg>`;

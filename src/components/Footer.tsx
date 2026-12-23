@@ -1,17 +1,6 @@
-import {
-  AKURU_PATH,
-  COMPANY_NAME,
-  CONTACT_EMAIL,
-  DISCLAIMER,
-  LEDGER_URL,
-  PRODUCTS,
-  TAGLINE,
-  WORDMARK,
-} from "../lib/brand";
+import { COMPANY_NAME, CONTACT_EMAIL, DISCLAIMER, PRODUCTS, TAGLINE, WORDMARK } from "../lib/brand";
 import ArrowUpRight from "./ArrowUpRight";
 import GlauxGlyph from "./brand/GlauxGlyph";
-
-const unreleased = PRODUCTS.filter((product) => product.status !== "live");
 
 /**
  * One footer for every page, in two lengths.
@@ -37,7 +26,7 @@ export default function Footer({ variant = "full" }: { variant?: "full" | "compa
               Start a conversation
             </span>
             <div className="footer__statement-main">
-              <h2 id="contact-title">Make uncertainty visible.</h2>
+              <h2 id="contact-title">What slows you down?</h2>
               <a className="footer__contact" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
                 <ArrowUpRight size={18} />
@@ -55,29 +44,24 @@ export default function Footer({ variant = "full" }: { variant?: "full" | "compa
                 <span className="footer__tagline">{TAGLINE}</span>
               </span>
             </a>
-            <p className="footer__tag">
-              Calibrated, regime-aware intelligence systems. Built to be inspected, not taken on
-              faith.
-            </p>
+            <p className="footer__tag">A cash book for your phone. A Sinhala editor for your PC.</p>
           </div>
 
           <div className="footer__col">
             <h2>Products</h2>
             <ul>
-              <li>
-                <a href={LEDGER_URL}>
-                  Glaux Ledger
-                  <ArrowUpRight size={12} />
-                </a>
-              </li>
-              <li>
-                <a href={AKURU_PATH}>Glaux Akuru</a>
-              </li>
-              {unreleased.map((product) => (
+              {PRODUCTS.map((product) => (
                 <li key={product.id}>
-                  <span>
-                    {product.name} <small>{product.statusLabel}</small>
-                  </span>
+                  {product.status === "live" ? (
+                    <a href={product.href}>
+                      {product.name}
+                      {product.href.startsWith("https://") && <ArrowUpRight size={12} />}
+                    </a>
+                  ) : (
+                    <span>
+                      {product.name} <small>{product.statusLabel}</small>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

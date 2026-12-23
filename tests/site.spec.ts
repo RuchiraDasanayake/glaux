@@ -26,11 +26,37 @@ test("home exposes its primary content and metadata", async ({ page }) => {
 
   await page.goto("/");
 
-  await expect(page).toHaveTitle("Glaux | Risk-First Intelligence Systems");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("GLAUX");
-  await expect(page.getByRole("link", { name: "Open Glaux Ledger" }).first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Glaux Ledger" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Glaux Markets" })).toBeVisible();
+  const title = "Glaux | Bookkeeping & Sinhala Typing";
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /Ledger.*Akuru/,
+  );
+  for (const prefix of ["og", "twitter"]) {
+    const key = prefix === "og" ? "property" : "name";
+    const meta = (field: string) => page.locator(`meta[${key}="${prefix}:${field}"]`);
+    await expect(meta("title")).toHaveAttribute("content", title);
+    await expect(meta("description")).toHaveAttribute("content", /Ledger.*Akuru/);
+    await expect(meta("image:alt")).toHaveAttribute("content", /Software for everyday work/);
+  }
+  const metadata = await page.locator('script[type="application/ld+json"]').textContent();
+  const schema: unknown = JSON.parse(metadata ?? "null");
+  expect(schema).toMatchObject({
+    "@graph": [
+      {
+        "@type": "Organization",
+        slogan: "Software for everyday work.",
+        brand: [
+          { name: "Glaux Ledger", url: "https://ledger.useglaux.com/" },
+          { name: "Glaux Akuru", url: "https://useglaux.com/akuru/" },
+          { name: "Glaux Markets", description: expect.stringContaining("Development ongoing") },
+        ],
+      },
+      { "@type": "WebSite" },
+    ],
+  });
+  expect(schema).not.toHaveProperty("@graph.0.brand.2.url");
+  expect(metadata).not.toMatch(/voice|receipt/i);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://useglaux.com/",
@@ -220,24 +246,46 @@ test.describe("on a phone", () => {
   });
 });
 
-test("products still in development are stated as such and never linked", async ({ page }) => {
+test("products come first and only available products have links", async ({ page }) => {
   await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  await expect(nav.getByRole("link").first()).toHaveAttribute("href", "#products");
+  await expect(page.locator("#top + #products")).toBeAttached();
+  await expect(page.locator("#products h3")).toHaveText([
+    "Glaux Ledger",
+    "Glaux Akuru",
+    "Glaux Markets",
+  ]);
+  const available = page.getByRole("list", { name: "Available now" });
+  await expect(available.getByRole("link")).toHaveText([
+    "Open Glaux Ledger",
+    "Download Glaux Akuru",
+  ]);
+  const ledger = available.locator(".product", { hasText: "Glaux Ledger" });
+  await expect(ledger).toContainText("English and Sinhala");
+  await expect(ledger).toContainText(/unpaid bills/i);
+  await expect(ledger).not.toContainText(/voice|receipt/i);
   const markets = page.locator(".product", { hasText: "Glaux Markets" });
-  await expect(markets).toContainText("In development");
+  await expect(markets).toContainText("Development ongoing");
   await expect(markets).not.toContainText(/live/i);
   await expect(markets.locator("a")).toHaveCount(0);
-  // Not in the catalogue, the header, the menu or the footer.
-  await expect(page.getByRole("link", { name: /Markets/ })).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText(/Sri Lankan|More to come|Risk-first/i);
 });
 
-test("the hero is the logo: the mark, the wordmark, its tagline and its mission line", async ({
-  page,
-}) => {
+test("the hero offers both products alongside the Glaux owl", async ({ page }) => {
   await page.goto("/");
   const title = page.getByRole("heading", { level: 1 });
   await expect(title).toContainText("GLAUX");
-  await expect(title).toContainText("Risk-first intelligence systems");
-  await expect(title).toContainText("Instruments for reading risk before it matters.");
+  await expect(title).toContainText("Bookkeeping & Sinhala typing");
+  await expect(title).toContainText("Software for everyday work.");
+  const hero = page.locator("#top");
+  await expect(hero.locator(".btn")).toHaveText("Open Glaux Ledger");
+  await expect(hero.locator(".btn")).toHaveAttribute("href", "https://ledger.useglaux.com");
+  await expect(hero.getByRole("link", { name: "Download Glaux Akuru" })).toHaveAttribute(
+    "href",
+    "/akuru/",
+  );
+  await expect(hero.getByRole("link", { name: "Scroll" })).toHaveAttribute("href", "#products");
   await expect(page.locator(".mark-stage svg.mark-stage__mark")).toBeVisible();
   // The mark is vector artwork. Nothing on the page needs a canvas or WebGL.
   await expect(page.locator("canvas")).toHaveCount(0);
@@ -270,7 +318,26 @@ for (const path of ["/", "/akuru/", "/terms/", "/privacy/"]) {
     await expect(brand).toContainText("GLAUX");
     const lockup = page.locator(".footer").getByRole("link", { name: "Glaux home" });
     await expect(lockup.locator("svg")).toBeAttached();
-    await expect(lockup).toContainText("Risk-first intelligence systems");
+    await expect(lockup).toContainText("Bookkeeping & Sinhala typing");
+    const products = page.locator(".footer__col").filter({
+      has: page.getByRole("heading", { name: "Products", exact: true }),
+    });
+    await expect(products.locator("li")).toHaveText([
+      "Glaux Ledger",
+      "Glaux Akuru",
+      "Glaux Markets Development ongoing",
+    ]);
+    await expect(products.getByRole("link", { name: "Glaux Ledger" })).toHaveAttribute(
+      "href",
+      "https://ledger.useglaux.com",
+    );
+    await expect(products.getByRole("link", { name: "Glaux Akuru" })).toHaveAttribute(
+      "href",
+      "/akuru/",
+    );
+    await expect(products.getByRole("link")).toHaveCount(2);
+    await expect(page.locator("a").filter({ hasText: /Markets/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Markets/ })).toHaveCount(0);
     await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
       "href",
       "/favicon.svg",
@@ -316,13 +383,31 @@ test.describe("on a narrow screen", () => {
     await expect(page.locator("main")).not.toHaveAttribute("inert", "");
 
     await toggle.click();
+    await expect(menu.getByRole("link").first()).toHaveAttribute("href", "#products");
     await menu.getByRole("link", { name: "Products" }).click();
     await expect(menu).toBeHidden();
     await expect(page.locator("#products")).toBeInViewport();
   });
 
+  test("both hero actions fit on short phones in either orientation", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const actions = page.locator(".hero__cta a");
+    await expect(actions).toHaveCount(2);
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+    ]) {
+      await page.setViewportSize({ width, height });
+      for (const link of await actions.all()) {
+        await expect(link).toBeInViewport({ ratio: 0.99 });
+      }
+    }
+  });
+
   test("nothing is wider than the screen", async ({ page }) => {
-    for (const path of ["/", "/akuru/", "/terms/"]) {
+    for (const path of ["/", "/akuru/", "/terms/", "/privacy/"]) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

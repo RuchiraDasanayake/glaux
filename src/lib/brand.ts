@@ -1,49 +1,43 @@
-/**
- * Single source of truth for names, URLs and marketing copy.
- * Mirrors `src/lib/brand.ts` in the Glaux Markets product so the two
- * properties never drift on naming or positioning.
- */
+/** Names, destinations and copy shared by the company site. */
 
 export const COMPANY_NAME = "Glaux";
 export const WORDMARK = "GLAUX";
-/** The line set under the wordmark in the logo lockup. */
-export const TAGLINE = "Risk-first intelligence systems";
+export const TAGLINE = "Bookkeeping & Sinhala typing";
 
 export const LEDGER_URL = import.meta.env.VITE_LEDGER_URL ?? "https://ledger.useglaux.com";
 export const AKURU_PATH = "/akuru/";
 export const CONTACT_EMAIL = "support@useglaux.com";
 
 export const HERO = {
-  /** The mission line from the horizontal logo lockup, word for word. */
-  headline: "Instruments for reading risk before it matters.",
-  sub: "Glaux designs calibrated, regime-aware intelligence systems. Transparent about what they know, and honest about what they don't.",
+  headline: "Software for everyday work.",
+  sub: "Track sales and expenses with Glaux Ledger. Type, fix and convert Sinhala text on Windows with Glaux Akuru.",
   primaryCta: "Open Glaux Ledger",
-  secondaryCta: "Explore",
+  secondaryCta: "Download Glaux Akuru",
 } as const;
 
 export const WHAT = {
   eyebrow: "What Glaux does",
-  title: "One job: make risk legible before it matters.",
+  title: "Start with the work people do twice.",
   body: [
-    "Every domain worth measuring changes regime faster than its models adapt. A system tuned on last quarter's conditions keeps answering confidently long after the ground has moved. The failure is quiet, which is what makes it expensive.",
-    "Glaux builds systems that measure volatility and regime directly, state their confidence in terms you can check, and re-estimate as conditions shift. We publish the method and the track record alongside the output.",
-    "The result is a clearer read on the risk you are actually carrying. Not a prediction to follow, and not a number to trust blindly.",
+    "A sale written on a slip at the counter gets copied into a cash book at closing. A page of Sinhala gets typed all over again because it opens in the wrong font.",
+    "With Ledger, you record the sale on your phone. At closing, you can check the cash in the drawer against the entries you already made.",
+    "With Akuru, you can turn old FM Abhaya text into Unicode, check the result and paste it into the document you’re working on.",
   ],
 } as const;
 
-export type ProductStatus = "live" | "development";
-
-export interface Product {
+interface ProductDetails {
   id: string;
   name: string;
-  status: ProductStatus;
-  statusLabel: string;
   tagline: string;
   body: string;
   chips: readonly string[];
-  href?: string;
-  cta?: string;
 }
+
+export type Product = ProductDetails &
+  (
+    | { status: "live"; statusLabel: string; href: string; cta: string }
+    | { status: "development"; statusLabel: string }
+  );
 
 export const PRODUCTS: readonly Product[] = [
   {
@@ -51,68 +45,58 @@ export const PRODUCTS: readonly Product[] = [
     name: "Glaux Ledger",
     status: "live",
     statusLabel: "Live",
-    tagline: "Mobile-first bookkeeping for small shops",
-    body: "Bookkeeping built for a phone on the counter, not an accounts department. Record a sale or an expense by speaking it, photographing the receipt, or typing one line, in the seconds between customers. The paper ledger becomes a running account of what the shop takes in and what it spends.",
-    chips: ["Voice entry", "Receipt capture", "Seconds per entry", "Built for phones"],
+    tagline: "A cash book in English and Sinhala",
+    body: "Record money in and out on your phone. Track unpaid bills, mark them paid when the money arrives and check your daily cash count against the sales and expenses you recorded.",
+    chips: ["Sales and expenses", "Unpaid bills", "Daily cash counts"],
     href: LEDGER_URL,
-    cta: "Open Glaux Ledger",
+    cta: HERO.primaryCta,
   },
   {
     id: "akuru",
     name: "Glaux Akuru",
     status: "live",
     statusLabel: "Live",
-    tagline: "Sinhala typing and FM to Unicode for Windows",
-    body: "When a customer’s Sinhala notice pastes as Latin letters, convert FM Abhaya to Unicode instead of retyping it. Type in Singlish or Wijesekara, repair text and convert it both ways for free on your PC. Pro adds Word file conversion, clipboard shortcuts and direct typing in compatible apps.",
-    chips: ["Singlish and Wijesekara", "FM to Unicode", "Offline text processing"],
+    tagline: "Sinhala typing and text repair for Windows",
+    body: "Type in Singlish or Wijesekara, fix broken Sinhala text and convert between FM Abhaya and Unicode for free. Pro adds Word document conversion, clipboard shortcuts and direct typing in compatible apps.",
+    chips: ["Singlish and Wijesekara", "FM Abhaya ↔ Unicode", "Offline editing"],
     href: AKURU_PATH,
-    cta: "Download Glaux Akuru",
+    cta: HERO.secondaryCta,
   },
   {
     id: "markets",
     name: "Glaux Markets",
     status: "development",
-    statusLabel: "In development",
-    tagline: "Risk-first market intelligence",
-    body: "Calibrated volatility and regime estimates across crypto and the Colombo Stock Exchange, distilled to one read. Every forecast will carry its confidence, and the track record will be public from the day it ships.",
-    chips: ["Volatility", "Regime", "Calibration", "Public track record"],
-  },
-  {
-    id: "agro",
-    name: "Glaux Agro",
-    status: "development",
-    statusLabel: "In development",
-    tagline: "Yield and climate risk intelligence",
-    body: "The same regime-aware approach applied to growing seasons: yield variance, weather shocks and the supply risk that follows them.",
-    chips: ["Yield variance", "Climate regime", "Supply risk"],
+    statusLabel: "Development ongoing",
+    tagline: "Understanding market volatility",
+    body: "We’re developing a way to estimate how much an asset’s price might move over the next five trading sessions, without predicting which way it will go.",
+    chips: ["Volatility estimates", "Changing market conditions"],
   },
 ] as const;
 
 export const PRINCIPLES = [
   {
     index: "01",
-    title: "Transparent",
-    body: "Methods, assumptions and performance are published. A system you cannot inspect is a system you cannot reasonably trust.",
+    title: "Familiar",
+    body: "Ledger starts with two choices: money in or money out. Choose English or Sinhala and name your own categories.",
   },
   {
     index: "02",
-    title: "Adaptive",
-    body: "Conditions change. Models that assume otherwise keep answering with the same confidence while quietly going wrong. Ours are built to notice.",
+    title: "Flexible",
+    body: "Type in Singlish or use the Wijesekara keyboard. Akuru lets you choose the layout you already know.",
   },
   {
     index: "03",
-    title: "Risk-first",
-    body: "We estimate uncertainty before we estimate direction. Risk is the primary output here, not the disclaimer printed underneath one.",
+    title: "Portable",
+    body: "Send your accountant a PDF cash flow report or export your Ledger entries as a CSV file for a spreadsheet.",
   },
   {
     index: "04",
-    title: "Calibrated",
-    body: "A stated 70% confidence should be right about 70% of the time. We measure that, report it, and correct the model when it drifts.",
+    title: "Reversible",
+    body: "When Akuru Pro converts a Word document, it saves a new copy. You can always go back to the original.",
   },
 ] as const;
 
-export const CODA =
-  "We do not sell signals, promise returns, or claim an edge we cannot evidence. What we publish is measurement, with its uncertainty attached.";
+export const CODA = "A good tool saves you a step without taking away a choice.";
 
 export const DISCLAIMER =
-  "Glaux provides analytical intelligence only. Nothing published by Glaux or any Glaux product constitutes financial, investment, or trading advice, or a recommendation to buy or sell any instrument. Markets carry risk; decisions and their outcomes remain your own.";
+  "Information about Glaux Markets is not financial, investment or trading advice, or a recommendation to buy or sell any asset.";

@@ -7,19 +7,16 @@ turning slowly around it. Beside it sit the download page for the Glaux Akuru
 Windows app at `/akuru/` and the Terms and Privacy pages, all under one
 header and one footer.
 
-The page is built on one left spine. The logo in the header sits on it, copy
-starts on it in every section, the hero splits copy left against the owl
-right, and nothing is centred. A centred hero over left-aligned sections is
-the shape of a template, and this is meant to read as a research group rather
-than a landing page.
+The hero links directly to both available products. The catalogue comes
+next, followed by What we do, Principles and Contact. The catalogue and
+all four footers share `PRODUCTS` in `src/lib/brand.ts`:
 
-Products it points at:
-
-- **Glaux Ledger**: [ledger.useglaux.com](https://ledger.useglaux.com) (live)
-- **Glaux Akuru**: [useglaux.com/akuru](https://useglaux.com/akuru/) (live; a Windows app, downloaded
-  from its page here)
-- **Glaux Markets**: in development
-- **Glaux Agro**: in development
+- **[Glaux Ledger](https://ledger.useglaux.com)**: an English/Sinhala cash
+  book for sales, expenses, unpaid bills and daily cash counts.
+- **[Glaux Akuru](https://useglaux.com/akuru/)**: free Sinhala typing, text
+  repair and conversion between FM Abhaya and Unicode on Windows.
+- **Glaux Markets**: Development ongoing. Volatility estimates; no public
+  link or launch date.
 
 ## Stack
 
@@ -145,27 +142,25 @@ only liberty taken with the artwork.
 `glaux-logo-horizontal.svg` and writes everything a browser or another site
 asks for by URL. It runs as `npm run assets` and before every build.
 
-| Output                 | Made from                                                    |
-| ---------------------- | ------------------------------------------------------------ |
-| `favicon.svg`          | The owl head on the tile, without the ring it cannot resolve |
-| `favicon-32.png`       | The same, for browsers that do not take an SVG icon          |
-| `apple-touch-icon.png` | The tile mark, squared off, at 180px                         |
-| `brand-icon-512.png`   | The tile mark as supplied                                    |
-| `og-image.png`         | The horizontal lockup, as a 1200×630 card                    |
-| `og-akuru.png`         | The Glaux Akuru card, signed with the owl and the wordmark   |
+| Output                 | Made from                                                      |
+| ---------------------- | -------------------------------------------------------------- |
+| `favicon.svg`          | The owl head on the tile, without the ring it cannot resolve   |
+| `favicon-32.png`       | The same, for browsers that do not take an SVG icon            |
+| `apple-touch-icon.png` | The tile mark, squared off, at 180px                           |
+| `brand-icon-512.png`   | The tile mark as supplied                                      |
+| `og-image.png`         | The owl, wordmark, headline and available products at 1200×630 |
+| `og-akuru.png`         | The Glaux Akuru card, signed with the owl and the wordmark     |
 
-The lockup's last line, `LEDGER · AKURU · MARKETS · AGRO`, is left off the
-share card. It sets the two products that are still in development beside the
-two that ship, and a card travels without the page that says which is which.
+The original SVGs are preserved. The share card uses the horizontal logo’s
+emblem and outlined wordmark, replacing its original slogan and product list
+with the homepage headline and `LEDGER · AKURU`. When these change, update
+`scripts/generate-og.mjs` and the social metadata in `index.html` together.
 
 ### The hero
 
-The hero is the logo's own lockup, at page scale: the emblem, then the three
-lines the lockups set with it. The wordmark, the tagline under its diamond
-("Risk-first intelligence systems") and the mission line ("Instruments for
-reading risk before it matters.") are one `<h1>`, styled apart. The four words
-the stacked lockup sets beneath itself sit under the emblem, and they are the
-four principles further down the page.
+The wordmark, the tagline ("Bookkeeping & Sinhala typing") and the headline
+("Software for everyday work.") are one `<h1>`, styled apart. The four words
+under the emblem come from the same list as the Principles section.
 
 **The emblem is never animated.** A logo that drifts or wobbles stops being
 the logo, so it is drawn exactly as supplied and held still. What moves is
@@ -390,8 +385,7 @@ error also hides the player, leaving the text examples available.
 
 ## Legal
 
-Glaux publishes analytical intelligence only. Nothing on this site or in any
-Glaux product is financial, investment or trading advice. The footer carries
-the full disclaimer and links to first-party `/terms/` and `/privacy/` pages.
+The home page footer carries a financial disclaimer specific to Glaux Markets.
+Every footer links to the first-party `/terms/` and `/privacy/` pages.
 Those documents are a plain-language operational draft and require review by
 qualified counsel before they are treated as final legal advice.

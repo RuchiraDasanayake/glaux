@@ -12,9 +12,9 @@ export default function Principles() {
               Principles
             </span>
             <div className="section__intro">
-              <h2 className="section__title">How we decide what to ship.</h2>
+              <h2 className="section__title">How we build our tools.</h2>
               <p className="section__lead">
-                Four constraints that keep every instrument useful, inspectable and honest.
+                You choose how to enter your work, where to take it and what to keep.
               </p>
             </div>
           </div>

@@ -514,10 +514,7 @@ html.menu-open {
 }
 
 /* ================================================================
-   HERO: one composition. The logo, large and alive, and beside it the
-   three lines its lockups carry: the wordmark, the tagline under its
-   diamond, and the mission line as the headline. Then one sentence and
-   one pair of actions. Nothing else.
+   HERO: the animated mark, company headline and both product links.
    ================================================================ */
 
 .hero {
@@ -844,11 +841,10 @@ html.menu-open {
   font-size: var(--fs-lead);
   line-height: var(--lh-normal);
   color: var(--text-secondary);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
-/* The two actions share a baseline, so "Explore" reads as the second half
-   of one line rather than a label floating beside a button. */
+/* Keep both product actions on one baseline when they fit side by side. */
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
@@ -916,19 +912,19 @@ html.menu-open {
       0 0;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 459px) {
   .hero__cta {
     width: 100%;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
   }
   .hero__cta .btn {
     width: 100%;
   }
 }
 
-/* The foot of the hero: the scroll cue on the spine, where every section
-   below starts, and under the mark the four words the logo sets beneath
-   itself. They are also the four principles further down the page. */
+/* Scroll cue on the spine, company principles under the mark. */
 .hero__foot {
   grid-row: 2;
   position: relative;
@@ -1006,12 +1002,6 @@ html.menu-open {
     margin-inline: 1.1em;
   }
 }
-@media (max-height: 680px) {
-  .hero__foot {
-    display: none;
-  }
-}
-
 /* Between a phone and the split there is room for both orbits. */
 @media (min-width: 620px) {
   .hero__art {
@@ -1021,17 +1011,25 @@ html.menu-open {
     display: block;
   }
 }
-/* A short phone: the mark gives up a little height and the copy closes up,
-   which is what keeps the button on the first screen. */
+/* Leave room for both stacked actions on short phones. */
 @media (max-width: 619.98px) and (max-height: 700px) {
   .hero__grid {
-    grid-template-rows: minmax(188px, 1fr) auto;
+    grid-template-rows: minmax(136px, 1fr) auto;
   }
   .hero__content {
-    gap: 14px;
+    gap: 12px;
   }
   .hero__title {
-    gap: 11px;
+    gap: 10px;
+  }
+  .hero__headline {
+    font-size: clamp(1.3125rem, 6.6vw, 1.5rem);
+  }
+  .hero__cta {
+    margin-top: 0;
+  }
+  .hero__cta .btn {
+    padding-block: 11px;
   }
 }
 
@@ -1043,7 +1041,7 @@ html.menu-open {
    stack, where the mark can use the height. A phone on its side gets the
    split as well: stacked, the mark alone would fill its screen and push
    every word below the fold. */
-@media (min-width: 980px) and (min-aspect-ratio: 1/1), (min-width: 640px) and (max-height: 520px) {
+@media (min-width: 980px) and (min-aspect-ratio: 1/1), (min-width: 560px) and (max-height: 520px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
     grid-template-rows: minmax(0, 1fr);
@@ -1087,22 +1085,41 @@ html.menu-open {
     justify-content: center;
   }
 }
-/* On a screen that short every pixel of spacing is a pixel of the button. */
-@media (min-width: 640px) and (max-height: 520px) {
+/* Landscape phones: give the two links a single line beside the owl. */
+@media (min-width: 560px) and (max-height: 520px) {
+  .hero__grid {
+    grid-template-columns: minmax(min(22.5rem, 70vw), 1fr) minmax(0, 0.85fr);
+  }
   .hero__content {
-    gap: 12px;
+    gap: 10px;
   }
   .hero__title {
-    gap: 10px;
+    gap: 8px;
   }
   .hero__wordmark {
     font-size: clamp(2.8rem, min(7.6vw, 15vh), 7.4rem);
+  }
+  .hero__tagline {
+    letter-spacing: 0.18em;
   }
   .hero__sub {
     font-size: 1rem;
   }
   .hero__cta {
+    gap: 14px;
     margin-top: 0;
+  }
+  .hero__cta .btn {
+    padding: 11px 14px;
+    font-size: var(--fs-body-sm);
+  }
+  .hero__cta .link-arrow {
+    font-size: var(--fs-label);
+  }
+}
+@media (max-height: 680px) {
+  .hero__foot {
+    display: none;
   }
 }
 
@@ -1266,19 +1283,20 @@ html.menu-open {
   color: var(--text-tertiary);
 }
 
-/* ---- a product that can be opened: the full row ---- */
+/* ---- the shared product row ---- */
 
 /* The row's copy stays on the spine. What marks a row under the pointer is
    drawn in the gutter to its left instead: a gold rule and a wash that
    starts there and dies away across the row. */
 .product--row {
+  --detail-rows: 3;
   --row-bleed: clamp(0px, 1.8vw, 26px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px clamp(24px, 4vw, 72px);
   padding-block: clamp(28px, 4.5vh, 48px);
 }
-.product--row::before {
+.product--linked::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -1296,7 +1314,7 @@ html.menu-open {
     opacity var(--dur-base) var(--ease-standard),
     transform 520ms var(--ease-out);
 }
-.product--row::after {
+.product--linked::after {
   content: "";
   position: absolute;
   top: 18%;
@@ -1323,7 +1341,7 @@ html.menu-open {
   }
   .product--row .product__head {
     grid-column: 1;
-    grid-row: 2 / span 3;
+    grid-row: 2 / span var(--detail-rows);
   }
   .product--row .product__text,
   .product--row .product__facets,
@@ -1339,7 +1357,7 @@ html.menu-open {
   }
   .product--row .product__meta,
   .product--row .product__head {
-    grid-row: 1 / span 3;
+    grid-row: 1 / span var(--detail-rows);
   }
   .product--row .product__meta {
     grid-column: 1;
@@ -1376,8 +1394,7 @@ html.menu-open {
     transform: translateX(4px);
   }
   .product--linked:hover .product__text,
-  .product--linked:hover .product__facets,
-  .product--linked:hover .product__action {
+  .product--linked:hover .product__facets {
     transform: translateX(6px);
   }
 }
@@ -1399,51 +1416,21 @@ html.menu-open {
 /* ---- a product that cannot be opened yet: a note ---- */
 
 .products--notes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   border-top-color: var(--hairline);
 }
 .product--note {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-block: clamp(24px, 3.6vh, 32px) clamp(26px, 4vh, 36px);
-}
-.product--note .product__meta {
-  justify-content: space-between;
+  /* The note has no action, so it needs one fewer grid row. */
+  --detail-rows: 2;
+  border-bottom: 0;
 }
 .product--note .product__name {
+  color: var(--text-secondary);
   font-size: clamp(1.4rem, 1.9vw, 1.75rem);
 }
 .product--note .product__text {
   font-size: var(--fs-body-sm);
 }
-.product--note .product__facets {
-  margin-top: auto;
-  padding-top: 4px;
-}
-@media (min-width: 860px) {
-  .products--notes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(28px, 4vw, 64px);
-  }
-  .product--note {
-    border-bottom: 0;
-  }
-}
-/* Everything a note says is dimmer than a product that is shipping. */
-.product--pending .product__name {
-  color: var(--text-secondary);
-}
-.product--pending .product__tagline {
-  color: var(--text-tertiary);
-}
-/* The open slot is a placeholder, so it must not compete typographically
-   with the products that actually exist. */
-.product--future .product__name {
-  color: var(--text-secondary);
-}
-.product--future .product__index {
+.product--note .product__tagline {
   color: var(--text-tertiary);
 }
 
@@ -1930,7 +1917,7 @@ html.menu-open {
   }
   .product--row .product__facets {
     grid-column: 4;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span var(--detail-rows);
     flex-direction: column;
     align-items: flex-end;
     gap: 11px;

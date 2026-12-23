@@ -1,5 +1,4 @@
 import { PRODUCTS } from "../lib/brand";
-import ProductNote from "./ProductNote";
 import ProductRow from "./ProductRow";
 import Reveal from "./Reveal";
 
@@ -23,12 +22,9 @@ export default function ProductGrid() {
               Products
             </span>
             <div className="section__intro">
-              <h2 className="section__title">One instrument per domain.</h2>
+              <h2 className="section__title">Choose your tool.</h2>
               <p className="section__lead">
-                Each Glaux product is a separate application with its own data and its own users.
-                Two already serve Sri Lankan shops: one keeps the record the business runs on, the
-                other gets its Sinhala typed right. The rest measure the risk that record cannot see
-                by itself.
+                Open Ledger in your browser or download Akuru for Windows. Each works on its own.
               </p>
             </div>
           </div>
@@ -59,25 +55,13 @@ export default function ProductGrid() {
             start={available.length + 1}
           >
             {unreleased.map((product, index) => (
-              <ProductNote
+              <ProductRow
                 key={product.id}
+                product={product}
                 index={available.length + index}
-                name={product.name}
-                status={product.statusLabel}
-                tagline={product.tagline}
-                body={product.body}
-                facets={product.chips}
                 delay={index * 0.08}
               />
             ))}
-            <ProductNote
-              future
-              index={PRODUCTS.length}
-              name="More to come"
-              status="Open"
-              body="A domain is added once its risk model earns the place. Nothing ships to look busy."
-              delay={unreleased.length * 0.08}
-            />
           </ol>
         </div>
       </div>

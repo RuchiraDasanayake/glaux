@@ -9,8 +9,8 @@ import { HERO, LEDGER_URL } from "./lib/brand";
 import { useSmoothAnchors } from "./lib/scrollTo";
 
 const LINKS: readonly HeaderLink[] = [
-  { href: "#what", label: "What we do" },
   { href: "#products", label: "Products" },
+  { href: "#what", label: "What we do" },
   { href: "#principles", label: "Principles" },
   { href: "#contact", label: "Contact" },
 ];
@@ -30,9 +30,9 @@ export default function App() {
       <SiteHeader brandHref="#top" links={LINKS} action={ACTION} />
       <main id="main-content" tabIndex={-1}>
         <Hero />
-        <WhatWeDo />
-        <hr className="rule" />
         <ProductGrid />
+        <hr className="rule" />
+        <WhatWeDo />
         <hr className="rule" />
         <Principles />
       </main>
