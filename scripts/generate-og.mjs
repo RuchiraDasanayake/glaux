@@ -281,11 +281,11 @@ const akuruSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" heigh
 
   <text x="92" y="388" fill="#f4f8ff"
         font-family="Marcellus, Georgia, 'Times New Roman', serif"
-        font-size="82">Fix broken Sinhala text.</text>
+        font-size="92">Sinhala, typed right.</text>
 
-  <text x="96" y="458" fill="#8da0bc"
+  <text x="96" y="458" fill="#b7c5d9"
         font-family="'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="26">Free typing and FM conversion. Pro adds Word file conversion.</text>
+        font-size="26">Free typing, text repair and conversion between FM Abhaya and Unicode.</text>
 
   <line x1="96" y1="520" x2="1104" y2="520" stroke="#8da0bc" stroke-opacity="0.28"/>
   <text x="96" y="566" fill="#e9b45c"

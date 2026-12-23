@@ -1,6 +1,6 @@
 /* ================================================================
    GLAUX AKURU: the download page for the Windows app.
-   The site's fonts are subset to Latin, so use local Sinhala fonts.
+   Only this entry point ships the Sinhala subset of Noto Sans Sinhala.
    ================================================================ */
 
 :root {
@@ -13,6 +13,9 @@
   line-height: 1.8;
 }
 
+#akuru-content .section {
+  padding-block: clamp(44px, 7.5vh, 96px);
+}
 .akuru-links {
   display: flex;
   flex-wrap: wrap;
@@ -26,74 +29,87 @@
 
 /* ---------------------------------------------------------------- hero */
 
-/* The header is fixed over the top of the page, so the hero starts below it. */
 .akuru-hero {
   display: grid;
-  gap: 56px;
-  padding-block: calc(var(--nav-bar-h) + clamp(40px, 9vh, 112px)) clamp(40px, 8vh, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 3.8vh, 40px) clamp(32px, 4.5vw, 96px);
+  padding-block: calc(var(--nav-bar-h) + clamp(24px, 6vh, 84px)) clamp(32px, 7vh, 96px);
 }
-@media (min-width: 1040px) {
+@media (min-width: 900px) {
   .akuru-hero {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: center;
-    gap: clamp(48px, 6vw, 120px);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .akuru-hero__copy {
+    align-self: end;
+  }
+  .akuru-download {
+    align-self: start;
+  }
+  .akuru-shot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
   }
 }
 
 .akuru-hero__product {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 .akuru-hero__product small {
   display: block;
-  margin-top: 3px;
+  margin-top: 5px;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-caps);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .akuru-hero__title {
-  margin-top: 36px;
-  max-width: 12ch;
-  font-size: var(--fs-display-2xl);
+  margin-top: clamp(20px, 3.5vh, 40px);
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
   line-height: var(--lh-tight);
   text-wrap: balance;
 }
 .akuru-hero__si {
-  margin-top: 16px;
-  max-width: 45ch;
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  margin-top: 10px;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
   color: var(--gleam);
 }
 .akuru-hero__lead {
-  margin-top: 28px;
-  max-width: 54ch;
-  font-size: var(--fs-lead);
+  margin-top: clamp(12px, 2vh, 22px);
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   color: var(--text-secondary);
   text-wrap: pretty;
 }
 
 .akuru-download {
-  margin-top: 40px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
 }
-.akuru-download__spec span {
-  white-space: nowrap;
+.akuru-download .akuru-links {
+  flex-basis: 100%;
+  gap: 10px clamp(14px, 2vw, 32px);
+  margin-top: 8px;
+}
+.akuru-download .link-arrow {
+  align-self: auto;
+  font-size: var(--fs-body-sm);
 }
 .akuru-download__spec {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: var(--tracking-mono);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 .akuru-download__note {
   max-width: 46ch;
@@ -101,6 +117,23 @@
   border-inline-start: 2px solid var(--gleam);
   font-size: var(--fs-body-sm);
   color: var(--text-secondary);
+}
+.akuru-download__note strong {
+  user-select: all;
+  color: var(--text-primary);
+}
+.akuru-download__note button {
+  padding: 6px 0;
+  margin-right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  color: var(--gleam);
+}
+.akuru-download__note button:hover {
+  text-decoration: underline;
 }
 
 .akuru-shot {
@@ -135,18 +168,96 @@
   height: auto;
 }
 .akuru-shot figcaption {
-  margin-top: 14px;
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 14px;
+  color: var(--gleam);
+}
+.akuru-shot code {
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-mono);
-  color: var(--text-tertiary);
+  font-size: clamp(0.8125rem, 1.05vw, 1rem);
+  color: var(--text-secondary);
+}
+.akuru-shot .akuru-si {
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  color: var(--text-primary);
+}
+
+@media (max-width: 460px) {
+  .akuru-download .btn {
+    width: 100%;
+    padding-inline: 14px;
+  }
+  .akuru-download .akuru-links {
+    justify-content: space-between;
+    column-gap: 8px;
+  }
+  .akuru-download .link-arrow {
+    gap: 6px;
+    font-size: var(--fs-label);
+  }
+  .akuru-shot {
+    margin-top: 12px;
+  }
+}
+
+/* On a short landscape screen keep the installer beside the introduction. */
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 520px) {
+  .akuru-hero {
+    padding-top: calc(var(--nav-bar-h) + 16px);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    column-gap: 20px;
+  }
+  .akuru-hero__title {
+    font-size: 2.25rem;
+    margin-top: 14px;
+  }
+  .akuru-download .btn {
+    padding: 12px;
+    font-size: var(--fs-body-sm);
+  }
+  .akuru-shot {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    max-width: 44rem;
+    justify-self: center;
+  }
 }
 
 /* ---------------------------------------------------------------- fixes */
 
+.akuru-walkthrough {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 96px);
+  margin-top: clamp(32px, 5vh, 60px);
+}
 .akuru-demo {
-  max-width: 60rem;
-  margin: clamp(32px, 5vh, 60px) auto 0;
+  margin: 0;
+  scroll-margin-top: calc(var(--nav-bar-h) + 20px);
+}
+@media (min-width: 1024px) {
+  .akuru-walkthrough,
+  .akuru-fixes:only-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* If the optional video is unavailable the examples use both columns. */
+  .akuru-fixes:only-child {
+    display: grid;
+    grid-column: 1 / -1;
+    column-gap: inherit;
+  }
+}
+@media (min-width: 1024px) and (min-height: 740px) and (max-aspect-ratio: 2/1) {
+  .akuru-demo {
+    position: sticky;
+    top: calc(var(--nav-bar-h) + 20px);
+  }
 }
 .akuru-demo figcaption {
   margin-bottom: 14px;
@@ -165,69 +276,40 @@
   border-radius: var(--radius);
   background: var(--bg-surface);
 }
-.akuru-demo video:focus-visible {
+.akuru-demo video:focus-visible,
+.akuru-demo:focus-visible,
+#akuru-content summary:focus-visible {
   outline: 2px solid var(--gleam);
   outline-offset: 4px;
 }
 
 .akuru-fixes {
-  margin-top: clamp(32px, 5vh, 60px);
   border-top: 1px solid var(--hairline-strong);
 }
 .akuru-fix {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  grid-template-areas:
-    "index title"
-    "index specimen"
-    "index body";
-  gap: 14px 0;
-  padding-block: clamp(28px, 4.5vh, 44px);
+  padding-block: clamp(22px, 3.5vh, 36px);
   border-bottom: 1px solid var(--hairline);
 }
-@media (min-width: 1040px) {
-  .akuru-fix {
-    grid-template-columns: 7.5rem minmax(0, 0.9fr) minmax(0, 1.1fr);
-    grid-template-areas:
-      "index title specimen"
-      "index body specimen";
-    grid-template-rows: auto 1fr;
-    column-gap: clamp(24px, 4vw, 72px);
-  }
-}
-.akuru-fix__index {
-  grid-area: index;
-  padding-top: 0.3em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--tracking-caps);
-  color: var(--gleam);
-}
-.akuru-fix__title {
-  grid-area: title;
-  font-size: var(--fs-title);
-}
 .akuru-fix__body {
-  grid-area: body;
   max-width: 58ch;
   color: var(--text-secondary);
   text-wrap: pretty;
 }
 .akuru-fix__specimen {
-  grid-area: specimen;
+  margin-block: 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  align-self: center;
-  gap: 8px 20px;
-  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  gap: 4px 14px;
+  font-size: clamp(1.2rem, 1.65vw, 1.6rem);
   color: var(--text-primary);
 }
+.akuru-shot__result,
 .akuru-fix__after {
   display: inline-flex;
   max-width: 100%;
   align-items: baseline;
-  gap: 20px;
+  gap: 14px;
 }
 .akuru-fix__arrow {
   color: var(--gleam);
@@ -267,6 +349,7 @@ code.akuru-sample {
     border-bottom: 0;
   }
 }
+.akuru-fix__title,
 .akuru-plan h3 {
   display: flex;
   flex-wrap: wrap;
@@ -275,6 +358,7 @@ code.akuru-sample {
   gap: 4px 16px;
   font-size: var(--fs-title);
 }
+.akuru-fix__title span,
 .akuru-plan__pcs {
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
@@ -455,25 +539,45 @@ code.akuru-sample {
   border-top: 1px solid var(--hairline-strong);
 }
 .akuru-faq__item {
-  display: grid;
-  gap: 12px clamp(36px, 7vw, 104px);
-  padding-block: clamp(24px, 4vh, 36px);
   border-bottom: 1px solid var(--hairline);
 }
-@media (min-width: 900px) {
-  .akuru-faq__item {
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
-  }
-}
-.akuru-faq__item dt {
-  font-size: var(--fs-title);
+.akuru-faq__item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-block: 20px;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--fs-subtitle);
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
 }
-.akuru-faq__item dd {
-  margin: 0;
-  max-width: 62ch;
+.akuru-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.akuru-faq__item summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--gleam) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--gleam) 0 0) center / 2px 100% no-repeat;
+}
+.akuru-faq__item[open] summary::after {
+  background-size:
+    100% 2px,
+    0 0;
+}
+.akuru-faq__item summary:hover,
+.akuru-faq__item[open] summary {
+  color: var(--gleam);
+}
+.akuru-faq__item p {
+  padding-bottom: 24px;
+  max-width: 70ch;
   color: var(--text-secondary);
   line-height: 1.7;
   overflow-wrap: anywhere;

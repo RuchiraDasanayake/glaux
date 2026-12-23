@@ -1,8 +1,8 @@
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import Footer from "../components/Footer";
 import SiteHeader from "../components/SiteHeader";
 import type { HeaderAction, HeaderLink } from "../components/SiteHeader";
-import { CONTACT_EMAIL } from "../lib/brand";
+import { AKURU_PATH, CONTACT_EMAIL } from "../lib/brand";
 import { useSmoothAnchors } from "../lib/scrollTo";
 import {
   FIXES,
@@ -20,7 +20,7 @@ const onWindows = /Windows/i.test(navigator.userAgent);
 const lkr = (amount: number) => `LKR ${amount.toLocaleString("en-US")}`;
 
 const LINKS: readonly HeaderLink[] = [
-  { href: "#fixes", label: "What it fixes" },
+  { href: "#fixes", label: "How it works" },
   { href: "#pricing", label: "Pricing" },
   { href: "#install", label: "Install" },
   { href: "#questions", label: "FAQ" },
@@ -50,6 +50,34 @@ function DownloadIcon() {
   );
 }
 
+function WindowsNote() {
+  const [status, setStatus] = useState("");
+  const address = `useglaux.com${AKURU_PATH}`;
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(`https://${address}`);
+      setStatus("Link copied.");
+    } catch {
+      setStatus("Select and copy the address above.");
+    }
+  }
+
+  return (
+    <div className="akuru-download__note">
+      <p>
+        This download is for Windows PCs. Open <strong>{address}</strong> on your PC.
+      </p>
+      {navigator.clipboard && (
+        <button type="button" onClick={() => void copyLink()}>
+          Copy page link
+        </button>
+      )}
+      <span role="status">{status}</span>
+    </div>
+  );
+}
+
 function Sample({ specimen, wrong }: { specimen: Specimen; wrong?: boolean }) {
   const className = `akuru-sample${wrong ? " akuru-sample--wrong" : ""}`;
   return specimen.sinhala ? (
@@ -61,12 +89,9 @@ function Sample({ specimen, wrong }: { specimen: Specimen; wrong?: boolean }) {
   );
 }
 
-function SinhalaDemo() {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
-
+function SinhalaDemo({ onError }: { onError: () => void }) {
   return (
-    <figure className="akuru-demo akuru-si" lang="si">
+    <figure className="akuru-demo akuru-si" id="demo" lang="si">
       <figcaption id="demo-title">Glaux Akuru භාවිත කරන හැටි සිංහලෙන් බලන්න</figcaption>
       <video
         aria-labelledby="demo-title"
@@ -78,7 +103,7 @@ function SinhalaDemo() {
         preload="metadata"
         width={1280}
         height={720}
-        onError={() => setFailed(true)}
+        onError={onError}
       >
         වීඩියෝව වෙනුවට පහත උදාහරණ කියවන්න.
       </video>
@@ -121,6 +146,7 @@ export default function AkuruApp() {
   useSmoothAnchors();
   const release = useRelease();
   const { setup, portable } = release.files;
+  const [showDemo, setShowDemo] = useState(import.meta.env.AKURU_DEMO);
 
   return (
     <>
@@ -136,51 +162,52 @@ export default function AkuruApp() {
               <img src="/akuru/icon.svg" alt="" width={44} height={44} />
               <span>
                 Glaux Akuru
-                <small>Windows app · Free to download</small>
+                <small>Free editor · {TRIAL_DAYS}-day Pro trial</small>
               </span>
             </p>
             <h1 id="akuru-title" className="akuru-hero__title">
-              Fix broken Sinhala text.
+              Sinhala, typed right.
             </h1>
             <p className="akuru-hero__si akuru-si" lang="si">
-              සිංහල වෙනුවට ඉංග්‍රීසි අකුරු පේනවාද? නැවත ටයිප් නොකර FM අකුරු Unicode වලට හරවන්න.
+              සිංහල, නිවැරදිව.
             </p>
             <p className="akuru-hero__lead">
-              If a customer’s notice turns into Latin letters when you paste it, convert FM Abhaya
-              to Unicode instead of retyping it. Text conversion and Singlish or Wijesekara typing
-              work offline for free in Akuru.
+              Type in Singlish or Wijesekara, fix broken Sinhala text and convert between FM Abhaya
+              and Unicode. All three work offline for free.
             </p>
+          </div>
 
-            <div className="akuru-download">
-              <a className="btn" href={downloadUrl(setup)}>
-                <DownloadIcon />
-                Download for Windows
-              </a>
-              <p className="akuru-download__spec">
-                {[`Version ${release.version}`, fileSize(setup), "Windows 10 or 11 · 64-bit"].map(
-                  (item, index) => (
-                    <Fragment key={item}>
-                      {index > 0 && " · "}
-                      <span>{item}</span>
-                    </Fragment>
-                  ),
+          <div className="akuru-download">
+            <a className="btn" href={downloadUrl(setup)} aria-describedby="installer-spec">
+              <DownloadIcon />
+              Download for Windows
+            </a>
+            <p className="akuru-download__spec" id="installer-spec">
+              <span>Version {release.version}</span> · {fileSize(setup)}
+              <br />
+              Windows 10 or 11 · 64-bit
+            </p>
+            <div className="akuru-links">
+              <a className="link-arrow link-arrow--lead" href={showDemo ? "#demo" : "#fixes"}>
+                {showDemo ? (
+                  <>
+                    <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+                      <path d="M1 1L11 7 1 13Z" fill="currentColor" />
+                    </svg>
+                    Watch demo
+                  </>
+                ) : (
+                  "See examples"
                 )}
-              </p>
-              {!onWindows && (
-                <p className="akuru-download__note">
-                  This download is for Windows PCs. Open useglaux.com/akuru on the shop computer to
-                  install it.
-                </p>
-              )}
-              <div className="akuru-links">
-                <a className="link-arrow" href="#install">
-                  How to install
-                </a>
-                <a className="link-arrow" href={downloadUrl(portable)}>
-                  Portable version
-                </a>
-              </div>
+              </a>
+              <a className="link-arrow" href="#install">
+                Install guide
+              </a>
+              <a className="link-arrow" href={downloadUrl(portable)}>
+                Portable app
+              </a>
             </div>
+            {!onWindows && <WindowsNote />}
           </div>
 
           <figure className="akuru-shot">
@@ -211,9 +238,13 @@ export default function AkuruApp() {
               />
             </div>
             <figcaption>
-              heta udhei 8 ta kadei arinavaa →{" "}
-              <span className="akuru-si" lang="si">
-                හෙට උදේ 8 ට කඩේ අරිනවා
+              <code>heta udhei 8 ta kadei arinavaa</code>
+              <span className="akuru-shot__result">
+                <span aria-hidden="true">→</span>
+                <span className="sr-only">becomes</span>
+                <span className="akuru-si" lang="si">
+                  හෙට උදේ 8 ට කඩේ අරිනවා
+                </span>
               </span>
             </figcaption>
           </figure>
@@ -222,41 +253,41 @@ export default function AkuruApp() {
         <section className="section shell" id="fixes" aria-labelledby="fixes-title">
           <SectionHead
             id="fixes-title"
-            eyebrow="What it fixes"
-            title="From a pasted line to a whole notice."
-            lead="Try these examples on your PC. The editor, Converter and Doctor work locally. You don’t need to upload a customer’s text or files."
+            eyebrow="How it works"
+            title="From a message to a whole document."
           />
-          {import.meta.env.AKURU_DEMO && <SinhalaDemo />}
-          <ol className="akuru-fixes">
-            {FIXES.map((fix, index) => (
-              <li className="akuru-fix" key={fix.title}>
-                <span className="akuru-fix__index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="akuru-fix__title">{fix.title}</h3>
-                <p className="akuru-fix__specimen">
-                  <span className="sr-only">Before: </span>
-                  <Sample specimen={fix.before} wrong={fix.broken} />
-                  <span className="akuru-fix__after">
-                    <span className="akuru-fix__arrow" aria-hidden="true">
-                      →
+          <div className="akuru-walkthrough">
+            {showDemo && <SinhalaDemo onError={() => setShowDemo(false)} />}
+            <ol className="akuru-fixes">
+              {FIXES.map((fix) => (
+                <li className="akuru-fix" key={fix.title}>
+                  <h3 className="akuru-fix__title">
+                    {fix.title} <span>{fix.plan}</span>
+                  </h3>
+                  <p className="akuru-fix__specimen">
+                    <span className="sr-only">Before: </span>
+                    <Sample specimen={fix.before} wrong={fix.broken} />
+                    <span className="akuru-fix__after">
+                      <span className="akuru-fix__arrow" aria-hidden="true">
+                        →
+                      </span>
+                      <span className="sr-only">After: </span>
+                      <Sample specimen={fix.after} />
                     </span>
-                    <span className="sr-only">After: </span>
-                    <Sample specimen={fix.after} />
-                  </span>
-                </p>
-                <p className="akuru-fix__body">{fix.body}</p>
-              </li>
-            ))}
-          </ol>
+                  </p>
+                  <p className="akuru-fix__body">{fix.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section className="section shell" id="pricing" aria-labelledby="pricing-title">
           <SectionHead
             id="pricing-title"
             eyebrow="Pricing"
-            title="Free for typing and text conversion."
-            lead={`Try Pro for ${TRIAL_DAYS} days when you first use Akuru on your PC. No payment is needed to start. When the trial ends, keep using Free or buy a monthly or yearly key.`}
+            title="Free for typing, text repair and conversion."
+            lead={`Your first ${TRIAL_DAYS} days include Pro at no charge. After that, keep using the free tools or get a key for Word files, clipboard shortcuts and direct typing in compatible apps.`}
           />
           <ul className="akuru-plans">
             <li className="akuru-plan">
@@ -331,7 +362,7 @@ export default function AkuruApp() {
             id="install-title"
             eyebrow="Install"
             title="Install Akuru on a Windows PC."
-            lead="Use the installer for a Start menu shortcut or choose the portable version to run without installing."
+            lead="Choose the installer for Start menu and desktop shortcuts. To run Akuru from a folder or a USB stick without installing it, choose the portable version."
           />
           <ol className="akuru-steps">
             {steps(setup.name).map((step, index) => (
@@ -411,14 +442,14 @@ export default function AkuruApp() {
 
         <section className="section shell" id="questions" aria-labelledby="faq-title">
           <SectionHead id="faq-title" eyebrow="FAQ" title="Common questions." />
-          <dl className="akuru-faq">
+          <div className="akuru-faq">
             {QUESTIONS.map((item) => (
-              <div className="akuru-faq__item" key={item.question}>
-                <dt>{item.question}</dt>
-                <dd>{item.answer}</dd>
-              </div>
+              <details className="akuru-faq__item" key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </section>
 
         <section className="section shell" id="support" aria-labelledby="support-title">

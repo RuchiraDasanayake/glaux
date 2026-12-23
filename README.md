@@ -88,8 +88,8 @@ build output root. It sets a year of immutable caching on the fingerprinted
 the usual security headers plus a CSP.
 
 The CSP needs `'unsafe-inline'` for the critical background style and JSON-LD.
-Fonts and images are self-hosted, and every network-capable directive remains
-restricted to the site origin. Nothing on the site compiles WebAssembly or
+Fonts and images are self-hosted. `connect-src` also allows `downloads.useglaux.com`
+for Akuru’s release list. Nothing on the site compiles WebAssembly or
 starts a worker, so neither is allowed. The header set also includes HSTS,
 frame denial, MIME sniffing protection, and a restrictive permissions policy.
 
@@ -243,7 +243,8 @@ artwork in the document, which is where most of the numbers below come from.
 | `app`: header, footer, logo art, shared CSS | 58 kB  | 16 kB | Every page, cached across them |
 | `home`                                      | 20 kB  | 6 kB  | Home                           |
 | `scrollTo`                                  | 2 kB   | 1 kB  | Home, `/akuru/`                |
-| `akuru` and its CSS                         | 21 kB  | 7 kB  | `/akuru/`                      |
+| `akuru` and its CSS                         | 31 kB  | 10 kB | `/akuru/`                      |
+| Noto Sans Sinhala (Sinhala subset)          | 35 kB  | n/a   | `/akuru/`                      |
 | `legal` and its CSS                         | 9 kB   | 4 kB  | Terms, Privacy                 |
 | Marcellus                                   | 15 kB  | n/a   | Preloaded                      |
 | Schibsted Grotesk ×3, Spline Sans Mono ×2   | 100 kB | n/a   | When text first uses each one  |
@@ -365,6 +366,12 @@ files so previews and non-build consumers have the same assets.
 `src/akuru/`, `src/styles/akuru.css`). The app itself lives in its own repo; there is
 no web version of it.
 
+The page and share card use the app’s tagline, “Sinhala, typed right.” The examples
+distinguish free typing, FM Abhaya ↔ Unicode text conversion and repair from Pro
+Word file conversion. Only this page loads the self-hosted Noto Sans Sinhala subset.
+On other platforms the copy action shares the public page URL, not a versioned
+Windows installer link.
+
 The installers are about 100 MB, and Cloudflare Pages refuses files over 25 MiB, so
 they live in the R2 bucket `glaux-downloads` under `akuru/`, served from the bucket's
 custom domain `downloads.useglaux.com`. The page starts with `src/akuru/release.json`
@@ -380,8 +387,8 @@ For the optional Sinhala demo, put a landscape 16:9 MP4 with readable Sinhala
 captions burned into the picture in `public/akuru/demo.mp4` (under 25 MiB for
 Pages). Make the steps understandable without sound and keep the written
 examples alongside the video equivalent. Restart Vite or rebuild after adding
-or removing it. Without the file the page makes no video request. A playback
-error also hides the player, leaving the text examples available.
+or removing it. Without the file the page makes no video request. If the file
+is missing or playback fails, the hero links to the written examples instead.
 
 ## Legal
 

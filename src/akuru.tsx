@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/marcellus/latin-400.css";
+import "@fontsource/noto-sans-sinhala/sinhala-400.css";
 import "@fontsource/schibsted-grotesk/latin-400.css";
 import "@fontsource/schibsted-grotesk/latin-500.css";
 import "@fontsource/schibsted-grotesk/latin-700.css";

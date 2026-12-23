@@ -106,6 +106,41 @@ test("the Glaux Akuru row leads to its download page", async ({ page }) => {
   );
 });
 
+test("Akuru presents the same free tools in the hero, examples and share metadata", async ({
+  page,
+}) => {
+  await page.goto("/akuru/");
+  const title = "Glaux Akuru | Sinhala typing & text repair for Windows";
+  await expect(page).toHaveTitle(title);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sinhala, typed right.");
+  const hero = page.locator(".akuru-hero");
+  await expect(hero.locator('[lang="si"]').first()).toHaveText("සිංහල, නිවැරදිව.");
+  await expect(hero).toContainText(
+    /Singlish or Wijesekara.*fix broken Sinhala.*FM Abhaya and Unicode/,
+  );
+  await expect(hero).toContainText("offline for free");
+  await expect(hero).toContainText("14-day Pro trial");
+  await expect(page.locator("#fixes h3")).toHaveText([
+    /Type a message Free/,
+    /Reuse an old FM notice Free/,
+    /Fix letters that won’t join Free/,
+    /Convert a Word document Pro/,
+  ]);
+  await expect(page.locator("#fixes")).toContainText("මම ගෙදර යනවා");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /Singlish or Wijesekara.*FM Abhaya and Unicode for free/,
+  );
+  for (const prefix of ["og", "twitter"]) {
+    const key = prefix === "og" ? "property" : "name";
+    const meta = (field: string) => page.locator(`meta[${key}="${prefix}:${field}"]`);
+    await expect(meta("title")).toHaveAttribute("content", title);
+    await expect(meta("description")).toHaveAttribute("content", /FM Abhaya and Unicode.*offline/);
+    await expect(meta("image")).toHaveAttribute("content", "https://useglaux.com/og-akuru.png");
+    await expect(meta("image:alt")).toHaveAttribute("content", /Sinhala, typed right/);
+  }
+});
+
 test("the Glaux Akuru page offers the current installers", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (message) => {
@@ -114,12 +149,14 @@ test("the Glaux Akuru page offers the current installers", async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message));
 
   await page.goto("/akuru/");
-  await expect(page).toHaveTitle(/^Glaux Akuru \|/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fix broken Sinhala text.");
   await expect(page.locator(".btn")).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Download for Windows" })).toHaveAttribute(
     "href",
     installerUrl(release.files.setup.name),
+  );
+  await expect(page.getByRole("link", { name: "Portable app" })).toHaveAttribute(
+    "href",
+    installerUrl(release.files.portable.name),
   );
   await expect(page.getByRole("link", { name: /^Download portable/ })).toHaveAttribute(
     "href",
@@ -132,7 +169,13 @@ test("the Glaux Akuru page offers the current installers", async ({ page }) => {
   await expect(pricing).toContainText("14 days");
   await expect(pricing).toContainText("Bank transfer only");
   await expect(pricing).toContainText("manually attach your receipt");
-  await expect(page.locator("#questions")).toContainText("Settings → Updates");
+  const privacyQuestion = page.getByText("Does my text go online?");
+  const answer = page.locator("#questions").getByText(/Settings → Updates/);
+  await expect(answer).toBeHidden();
+  await privacyQuestion.press("Enter");
+  await expect(answer).toBeVisible();
+  await privacyQuestion.press("Space");
+  await expect(answer).toBeHidden();
   await expect(page.locator("main")).not.toContainText(/eZ Cash|by card|Run anyway/i);
   const support = page.locator("#support");
   await expect(support.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
@@ -171,6 +214,12 @@ test("Akuru lists the approved prices on each plan and in search metadata", asyn
   const metadata = await page.locator('script[type="application/ld+json"]').textContent();
   const schema: unknown = JSON.parse(metadata ?? "null");
   expect(schema).toMatchObject({
+    "@type": "SoftwareApplication",
+    name: "Glaux Akuru",
+    description: expect.stringContaining("conversion between FM Abhaya and Unicode"),
+    isAccessibleForFree: true,
+    image: "https://useglaux.com/og-akuru.png",
+    screenshot: "https://useglaux.com/akuru/editor.webp",
     offers: [
       { name: "Free", priceCurrency: "LKR", price: "0" },
       { name: "Pro, 1 PC, monthly", priceCurrency: "LKR", price: "250" },
@@ -182,10 +231,15 @@ test("Akuru lists the approved prices on each plan and in search metadata", asyn
 });
 
 test("the optional Sinhala demo loads with controls and without autoplay", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/akuru/");
   const player = page.locator("video");
   if (!existsSync("public/akuru/demo.mp4")) {
     await expect(player).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "See examples" })).toHaveAttribute(
+      "href",
+      "#fixes",
+    );
     return;
   }
   const supported = await page.evaluate(() =>
@@ -198,6 +252,19 @@ test("the optional Sinhala demo loads with controls and without autoplay", async
   await expect(player).toHaveJSProperty("videoWidth", 1920);
   await expect(player).toHaveJSProperty("videoHeight", 1080);
   await expect(player).toHaveJSProperty("duration", 60);
+  await page.getByRole("link", { name: "Watch demo" }).click();
+  await expect(player).toBeInViewport({ ratio: 0.99 });
+  await expect(player).toHaveJSProperty("paused", true);
+});
+
+test("the Akuru hero links to the examples if the video fails", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/akuru/demo.mp4", (route) => route.abort());
+  await page.goto("/akuru/");
+  await page.getByRole("link", { name: "See examples" }).click();
+  await expect(page.locator("#fixes")).toBeFocused();
+  await expect(page.locator('video, a[href="#demo"]')).toHaveCount(0);
+  await expect(page.locator("#fixes h3").first()).toBeInViewport();
 });
 
 test("a newer release on the download host replaces the one the site was built with", async ({
@@ -235,14 +302,45 @@ test("a broken release list leaves the bundled release in place", async ({ page 
 
 test.describe("on a phone", () => {
   test.use({
+    viewport: { width: 390, height: 844 },
     userAgent:
       "Mozilla/5.0 (Linux; Android 14; SM-A155F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
   });
 
-  test("the Glaux Akuru page says the download is for Windows PCs", async ({ page }) => {
+  test("Akuru keeps the Windows download visible on short phones", async ({ page }) => {
     await page.goto("/akuru/");
     await expect(page.getByText("This download is for Windows PCs")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Download for Windows" })).toBeVisible();
+    const installer = page.getByRole("link", { name: "Download for Windows" });
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await expect(installer).toBeInViewport({ ratio: 0.99 });
+      await expect(page.locator("#installer-spec")).toBeInViewport({ ratio: 0.99 });
+    }
+  });
+
+  test("visitors can copy the Akuru page for their PC without copying an installer URL", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          writeText: (url: string) => {
+            document.body.dataset.copied = url;
+          },
+        },
+      });
+    });
+    await page.goto("/akuru/");
+    await page.getByRole("button", { name: "Copy page link" }).click();
+    await expect(page.locator("body")).toHaveAttribute(
+      "data-copied",
+      "https://useglaux.com/akuru/",
+    );
+    await expect(page.getByRole("status")).toHaveText("Link copied.");
   });
 });
 
